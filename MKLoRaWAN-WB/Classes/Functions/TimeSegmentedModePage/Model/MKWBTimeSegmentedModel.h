@@ -1,0 +1,55 @@
+//
+//  MKWBTimeSegmentedModel.h
+//  MKLoRaWAN-WB_Example
+//
+//  Created by aa on 2024/11/21.
+//  Copyright © 2024 lovexiaoxia. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+#import "MKWBSDKNormalDefines.h"
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface MKWBTimeSegmentedTimePeriodModel : NSObject<mk_wb_timeSegmentedModeTimePeriodSettingProtocol>
+
+/// 0~23
+@property (nonatomic, assign)NSInteger startHour;
+
+/// 0-59
+@property (nonatomic, assign)NSInteger startMinuteGear;
+
+/// 0~23
+@property (nonatomic, assign)NSInteger endHour;
+
+/// 0-59
+@property (nonatomic, assign)NSInteger endMinuteGear;
+
+/// Report Interval   30s - 86400s
+@property (nonatomic, assign)NSInteger interval;
+
+@end
+
+@interface MKWBTimeSegmentedModel : NSObject
+
+/*
+ 0:BLE
+ 1:GPS
+ 2:BLE+GPS
+ 3:BLE*GPS
+ 4:BLE&GPS
+ */
+@property (nonatomic, assign)NSInteger strategy;
+
+@property (nonatomic, strong)NSArray <MKWBTimeSegmentedTimePeriodModel *>*pointList;
+
+- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
+
+- (void)configData:(NSArray <MKWBTimeSegmentedTimePeriodModel *>*)pointList
+          sucBlock:(void (^)(void))sucBlock
+       failedBlock:(void (^)(NSError *error))failedBlock;
+
+@end
+
+NS_ASSUME_NONNULL_END
