@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface CTMediator (MKWBAdd)
 
 /// 关于页面
-- (UIViewController *)CTMediator_LORAWAN_wb_AboutPage;
+- (UIViewController *)CTMediator_LORAWAN_WB_AboutPage;
 
 @end
 

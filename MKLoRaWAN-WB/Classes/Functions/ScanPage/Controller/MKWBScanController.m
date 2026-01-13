@@ -99,7 +99,7 @@ MKWBTabBarControllerDelegate>
 #pragma mark - super method
 
 - (void)rightButtonMethod {
-    UIViewController *vc = [[CTMediator sharedInstance] CTMediator_LORAWAN_wb_AboutPage];
+    UIViewController *vc = [[CTMediator sharedInstance] CTMediator_LORAWAN_WB_AboutPage];
     [self.navigationController pushViewController:vc animated:YES];
 }
 

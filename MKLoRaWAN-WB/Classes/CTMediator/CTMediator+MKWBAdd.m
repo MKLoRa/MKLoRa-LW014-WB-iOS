@@ -12,7 +12,7 @@
 
 @implementation CTMediator (MKWBAdd)
 
-- (UIViewController *)CTMediator_LORAWAN_wb_AboutPage {
+- (UIViewController *)CTMediator_LORAWAN_WB_AboutPage {
     UIViewController *viewController = [self performTarget:kTarget_loRaApp_la_module
                                                     action:kAction_loRaApp_la_aboutPage
                                                     params:@{}
