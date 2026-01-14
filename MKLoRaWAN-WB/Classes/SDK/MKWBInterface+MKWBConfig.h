@@ -232,7 +232,7 @@ NS_ASSUME_NONNULL_BEGIN
                                      failedBlock:(void (^)(NSError *error))failedBlock;
 
 /// Configure Periodic Mode reporting interval.
-/// @param interval 1min~14400mins
+/// @param interval 30s~86400s
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
 + (void)wb_configPeriodicModeReportInterval:(long long)interval
@@ -1151,7 +1151,7 @@ NS_ASSUME_NONNULL_BEGIN
                            failedBlock:(void (^)(NSError *error))failedBlock;
 
 /// The number of MACs for Bluetooth positioning.
-/// @param number 1~15
+/// @param number 1~25
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
 + (void)wb_configBlePositioningNumberOfMac:(NSInteger)number

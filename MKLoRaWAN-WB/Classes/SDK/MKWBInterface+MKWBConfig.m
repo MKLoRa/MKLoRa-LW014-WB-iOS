@@ -378,12 +378,12 @@ static NSInteger const maxDataLen = 100;
 + (void)wb_configPeriodicModeReportInterval:(long long)interval
                                    sucBlock:(void (^)(void))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock {
-    if (interval < 1 || interval > 14400) {
+    if (interval < 30 || interval > 86400) {
         [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
         return;
     }
-    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
-    NSString *commandString = [@"ed01032102" stringByAppendingString:value];
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:4];
+    NSString *commandString = [@"ed01032104" stringByAppendingString:value];
     [self configDataWithTaskID:mk_wb_taskConfigPeriodicModeReportIntervalOperation
                           data:commandString
                       sucBlock:sucBlock
@@ -1971,7 +1971,7 @@ static NSInteger const maxDataLen = 100;
 + (void)wb_configBlePositioningNumberOfMac:(NSInteger)number
                                   sucBlock:(void (^)(void))sucBlock
                                failedBlock:(void (^)(NSError *error))failedBlock {
-    if (number < 1 || number > 15) {
+    if (number < 1 || number > 25) {
         [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
         return;
     }

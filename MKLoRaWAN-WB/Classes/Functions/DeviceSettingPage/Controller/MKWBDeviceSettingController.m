@@ -246,7 +246,7 @@ MKTextFieldCellDelegate>
     }
     if (index == 1) {
         //Low-power Prompt
-        MKTextButtonCellModel *cellModel = self.section3List[0];
+        MKTextButtonCellModel *cellModel = self.section2List[0];
         cellModel.dataListIndex = dataListIndex;
         self.dataModel.prompt = dataListIndex;
         return;

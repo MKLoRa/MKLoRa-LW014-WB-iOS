@@ -193,7 +193,7 @@ mk_textSwitchCellDelegate>
     
     MKTextSwitchCellModel *cellModel2 = [[MKTextSwitchCellModel alloc] init];
     cellModel2.index = 1;
-    cellModel2.msg = @"OFF by Magnetic";
+    cellModel2.msg = @"OFF By Button";
     cellModel2.isOn = self.dataModel.offByButton;
     [self.dataList addObject:cellModel2];
     

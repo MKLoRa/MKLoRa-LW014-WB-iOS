@@ -125,7 +125,7 @@
 }
 
 - (BOOL)validParams {
-    if (!ValidStr(self.interval) || [self.interval integerValue] < 1 || [self.interval integerValue] > 14400) {
+    if (!ValidStr(self.interval) || [self.interval integerValue] < 30 || [self.interval integerValue] > 86400) {
         return NO;
     }
     return YES;

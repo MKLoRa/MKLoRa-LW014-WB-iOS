@@ -171,10 +171,10 @@ MKTextFieldCellDelegate>
     MKTextFieldCellModel *cellModel = [[MKTextFieldCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Report Interval";
-    cellModel.textPlaceholder = @"1 ~ 14400";
+    cellModel.textPlaceholder = @"30 ~ 86400";
     cellModel.textFieldType = mk_realNumberOnly;
     cellModel.maxLength = 5;
-    cellModel.unit = @"Mins";
+    cellModel.unit = @"s";
     cellModel.textFieldValue = self.dataModel.interval;
     [self.section1List addObject:cellModel];
 }
