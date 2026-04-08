@@ -28,15 +28,23 @@
       "name": "CTMediator",
       "source_files": "MKLoRaWAN-WB/Classes/CTMediator/**",
       "dependencies": {
-        "MKBaseModuleLibrary": [],
-        "CTMediator": []
+        "MKBaseModuleLibrary": [
+
+        ],
+        "CTMediator": [
+
+        ]
       }
     },
     {
       "name": "DatabaseManager",
       "dependencies": {
-        "MKBaseModuleLibrary": [],
-        "FMDB": []
+        "MKBaseModuleLibrary": [
+
+        ],
+        "FMDB": [
+
+        ]
       },
       "subspecs": [
         {
@@ -53,29 +61,41 @@
       "name": "SDK",
       "source_files": "MKLoRaWAN-WB/Classes/SDK/**",
       "dependencies": {
-        "MKBaseBleModule": []
+        "MKBaseBleModule": [
+
+        ]
       }
     },
     {
       "name": "Target",
       "source_files": "MKLoRaWAN-WB/Classes/Target/**",
       "dependencies": {
-        "MKLoRaWAN-WB/Functions": []
+        "MKLoRaWAN-WB/Functions": [
+
+        ]
       }
     },
     {
       "name": "ConnectModule",
       "source_files": "MKLoRaWAN-WB/Classes/ConnectModule/**",
       "dependencies": {
-        "MKLoRaWAN-WB/SDK": [],
-        "MKBaseModuleLibrary": []
+        "MKLoRaWAN-WB/SDK": [
+
+        ],
+        "MKBaseModuleLibrary": [
+
+        ]
       }
     },
     {
       "name": "Expand",
       "dependencies": {
-        "MKBaseModuleLibrary": [],
-        "MKCustomUIModule": []
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKCustomUIModule": [
+
+        ]
       },
       "subspecs": [
         {
@@ -87,16 +107,36 @@
     {
       "name": "Functions",
       "dependencies": {
-        "MKLoRaWAN-WB/SDK": [],
-        "MKLoRaWAN-WB/DatabaseManager": [],
-        "MKLoRaWAN-WB/CTMediator": [],
-        "MKLoRaWAN-WB/ConnectModule": [],
-        "MKLoRaWAN-WB/Expand": [],
-        "MKBaseModuleLibrary": [],
-        "MKCustomUIModule": [],
-        "MKFilterPagesModule": [],
-        "HHTransition": [],
-        "MLInputDodger": [],
+        "MKLoRaWAN-WB/SDK": [
+
+        ],
+        "MKLoRaWAN-WB/DatabaseManager": [
+
+        ],
+        "MKLoRaWAN-WB/CTMediator": [
+
+        ],
+        "MKLoRaWAN-WB/ConnectModule": [
+
+        ],
+        "MKLoRaWAN-WB/Expand": [
+
+        ],
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKCustomUIModule": [
+
+        ],
+        "MKFilterPagesModule": [
+
+        ],
+        "HHTransition": [
+
+        ],
+        "MLInputDodger": [
+
+        ],
         "iOSDFULibrary": [
           "4.13.0"
         ]
@@ -118,8 +158,12 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/AlarmFunctionPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/AlarmFunctionPage/Model": [],
-                "MKLoRaWAN-WB/Functions/AlarmFunctionPage/View": []
+                "MKLoRaWAN-WB/Functions/AlarmFunctionPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/AlarmFunctionPage/View": [
+
+                ]
               }
             },
             {
@@ -139,9 +183,15 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/AuxiliaryPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/DownlinkPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/ManDownPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/AlarmFunctionPage/Controller": []
+                "MKLoRaWAN-WB/Functions/DownlinkPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/ManDownPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/AlarmFunctionPage/Controller": [
+
+                ]
               }
             }
           ]
@@ -153,7 +203,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/AxisSettingPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/AxisSettingPage/Model": []
+                "MKLoRaWAN-WB/Functions/AxisSettingPage/Model": [
+
+                ]
               }
             },
             {
@@ -169,9 +221,15 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/BleFixPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/BleFixPage/Model": [],
-                "MKLoRaWAN-WB/Functions/BleFixPage/View": [],
-                "MKLoRaWAN-WB/Functions/FilterByRawDataPage/Controller": []
+                "MKLoRaWAN-WB/Functions/BleFixPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/BleFixPage/View": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/FilterByRawDataPage/Controller": [
+
+                ]
               }
             },
             {
@@ -191,8 +249,12 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/BleSettingsPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/BleSettingsPage/Model": [],
-                "MKLoRaWAN-WB/Functions/BleSettingsPage/View": []
+                "MKLoRaWAN-WB/Functions/BleSettingsPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/BleSettingsPage/View": [
+
+                ]
               }
             },
             {
@@ -212,7 +274,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/DebuggerPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/DebuggerPage/View": []
+                "MKLoRaWAN-WB/Functions/DebuggerPage/View": [
+
+                ]
               }
             },
             {
@@ -228,10 +292,18 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/DeviceInfoPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/DeviceInfoPage/Model": [],
-                "MKLoRaWAN-WB/Functions/UpdatePage/Controller": [],
-                "MKLoRaWAN-WB/Functions/SelftestPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/DebuggerPage/Controller": []
+                "MKLoRaWAN-WB/Functions/DeviceInfoPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/UpdatePage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/SelftestPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/DebuggerPage/Controller": [
+
+                ]
               }
             },
             {
@@ -247,11 +319,21 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/DeviceModePage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/StandbyModePage/Controller": [],
-                "MKLoRaWAN-WB/Functions/TimingModePage/Controller": [],
-                "MKLoRaWAN-WB/Functions/PeriodicModePage/Controller": [],
-                "MKLoRaWAN-WB/Functions/MotionModePage/Controller": [],
-                "MKLoRaWAN-WB/Functions/TimeSegmentedModePage/Controller": []
+                "MKLoRaWAN-WB/Functions/StandbyModePage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/TimingModePage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/PeriodicModePage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/MotionModePage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/TimeSegmentedModePage/Controller": [
+
+                ]
               }
             }
           ]
@@ -263,10 +345,18 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/DeviceSettingPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/DeviceSettingPage/Model": [],
-                "MKLoRaWAN-WB/Functions/IndicatorSettingsPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/DeviceInfoPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/OnOffSettingsPage/Controller": []
+                "MKLoRaWAN-WB/Functions/DeviceSettingPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/IndicatorSettingsPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/DeviceInfoPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/OnOffSettingsPage/Controller": [
+
+                ]
               }
             },
             {
@@ -291,7 +381,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/FilterByRawDataPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/FilterByRawDataPage/Model": []
+                "MKLoRaWAN-WB/Functions/FilterByRawDataPage/Model": [
+
+                ]
               }
             },
             {
@@ -307,11 +399,21 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/GeneralPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/GeneralPage/Model": [],
-                "MKLoRaWAN-WB/Functions/DeviceModePage/Controller": [],
-                "MKLoRaWAN-WB/Functions/AuxiliaryPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/BleSettingsPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/AxisSettingPage/Controller": []
+                "MKLoRaWAN-WB/Functions/GeneralPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/DeviceModePage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/AuxiliaryPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/BleSettingsPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/AxisSettingPage/Controller": [
+
+                ]
               }
             },
             {
@@ -327,7 +429,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/IndicatorSettingsPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/IndicatorSettingsPage/Model": []
+                "MKLoRaWAN-WB/Functions/IndicatorSettingsPage/Model": [
+
+                ]
               }
             },
             {
@@ -343,7 +447,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/LCGpsFixPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/LCGpsFixPage/Model": []
+                "MKLoRaWAN-WB/Functions/LCGpsFixPage/Model": [
+
+                ]
               }
             },
             {
@@ -359,8 +465,12 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/LoRaApplicationPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/LoRaApplicationPage/Model": [],
-                "MKLoRaWAN-WB/Functions/MessageTypePage/Controller": []
+                "MKLoRaWAN-WB/Functions/LoRaApplicationPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/MessageTypePage/Controller": [
+
+                ]
               }
             },
             {
@@ -376,9 +486,15 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/LoRaPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/LoRaPage/Model": [],
-                "MKLoRaWAN-WB/Functions/LoRaSettingPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/LoRaApplicationPage/Controller": []
+                "MKLoRaWAN-WB/Functions/LoRaPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/LoRaSettingPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/LoRaApplicationPage/Controller": [
+
+                ]
               }
             },
             {
@@ -394,7 +510,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/LoRaSettingPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/LoRaSettingPage/Model": []
+                "MKLoRaWAN-WB/Functions/LoRaSettingPage/Model": [
+
+                ]
               }
             },
             {
@@ -410,7 +528,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/ManDownPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/ManDownPage/Model": []
+                "MKLoRaWAN-WB/Functions/ManDownPage/Model": [
+
+                ]
               }
             },
             {
@@ -426,7 +546,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/MessageTypePage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/MessageTypePage/Model": []
+                "MKLoRaWAN-WB/Functions/MessageTypePage/Model": [
+
+                ]
               }
             },
             {
@@ -442,7 +564,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/MotionModePage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/MotionModePage/Model": []
+                "MKLoRaWAN-WB/Functions/MotionModePage/Model": [
+
+                ]
               }
             },
             {
@@ -458,7 +582,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/OnOffSettingsPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/OnOffSettingsPage/Model": []
+                "MKLoRaWAN-WB/Functions/OnOffSettingsPage/Model": [
+
+                ]
               }
             },
             {
@@ -474,7 +600,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/OutdoorFixPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/OutdoorFixPage/Model": []
+                "MKLoRaWAN-WB/Functions/OutdoorFixPage/Model": [
+
+                ]
               }
             },
             {
@@ -490,7 +618,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/PeriodicModePage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/PeriodicModePage/Model": []
+                "MKLoRaWAN-WB/Functions/PeriodicModePage/Model": [
+
+                ]
               }
             },
             {
@@ -506,10 +636,18 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/PositionPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/PositionPage/Model": [],
-                "MKLoRaWAN-WB/Functions/BleFixPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/LCGpsFixPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/OutdoorFixPage/Controller": []
+                "MKLoRaWAN-WB/Functions/PositionPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/BleFixPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/LCGpsFixPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/OutdoorFixPage/Controller": [
+
+                ]
               }
             },
             {
@@ -525,9 +663,15 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/ScanPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/ScanPage/Model": [],
-                "MKLoRaWAN-WB/Functions/ScanPage/View": [],
-                "MKLoRaWAN-WB/Functions/TabBarPage/Controller": []
+                "MKLoRaWAN-WB/Functions/ScanPage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/ScanPage/View": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/TabBarPage/Controller": [
+
+                ]
               }
             },
             {
@@ -538,7 +682,9 @@
               "name": "View",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/ScanPage/View/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/ScanPage/Model": []
+                "MKLoRaWAN-WB/Functions/ScanPage/Model": [
+
+                ]
               }
             }
           ]
@@ -550,8 +696,12 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/SelftestPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/SelftestPage/View": [],
-                "MKLoRaWAN-WB/Functions/SelftestPage/Model": []
+                "MKLoRaWAN-WB/Functions/SelftestPage/View": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/SelftestPage/Model": [
+
+                ]
               }
             },
             {
@@ -571,7 +721,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/StandbyModePage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/StandbyModePage/Model": []
+                "MKLoRaWAN-WB/Functions/StandbyModePage/Model": [
+
+                ]
               }
             },
             {
@@ -587,10 +739,18 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/TabBarPage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/LoRaPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/PositionPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/GeneralPage/Controller": [],
-                "MKLoRaWAN-WB/Functions/DeviceSettingPage/Controller": []
+                "MKLoRaWAN-WB/Functions/LoRaPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/PositionPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/GeneralPage/Controller": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/DeviceSettingPage/Controller": [
+
+                ]
               }
             }
           ]
@@ -602,8 +762,12 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/TimeSegmentedModePage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/TimeSegmentedModePage/Model": [],
-                "MKLoRaWAN-WB/Functions/TimeSegmentedModePage/View": []
+                "MKLoRaWAN-WB/Functions/TimeSegmentedModePage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/TimeSegmentedModePage/View": [
+
+                ]
               }
             },
             {
@@ -623,8 +787,12 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/TimingModePage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/TimingModePage/Model": [],
-                "MKLoRaWAN-WB/Functions/TimingModePage/View": []
+                "MKLoRaWAN-WB/Functions/TimingModePage/Model": [
+
+                ],
+                "MKLoRaWAN-WB/Functions/TimingModePage/View": [
+
+                ]
               }
             },
             {
@@ -644,7 +812,9 @@
               "name": "Controller",
               "source_files": "MKLoRaWAN-WB/Classes/Functions/UpdatePage/Controller/**",
               "dependencies": {
-                "MKLoRaWAN-WB/Functions/UpdatePage/Model": []
+                "MKLoRaWAN-WB/Functions/UpdatePage/Model": [
+
+                ]
               }
             },
             {
