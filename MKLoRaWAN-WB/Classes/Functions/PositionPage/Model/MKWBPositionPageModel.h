@@ -18,6 +18,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL bleFailure;
 
+/// V1.0.7
+@property (nonatomic, assign)BOOL GNSS;
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 - (void)configGpsLimitUploadStatus:(BOOL)isOn
@@ -31,6 +34,10 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)configBeaconFailureStatus:(BOOL)isOn
                          sucBlock:(void (^)(void))sucBlock
                       failedBlock:(void (^)(NSError *error))failedBlock;
+
+- (void)configGPSGNSSStatelliteDataReportStatus:(BOOL)isOn
+                                       sucBlock:(void (^)(void))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 

@@ -131,6 +131,7 @@ typedef NS_ENUM(NSInteger, mk_wb_taskOperationID) {
     mk_wb_taskReadGPSFixPositioningTimeoutOperation,    //读取GPS定位超时时间
     mk_wb_taskReadGPSFixPDOPOperation,                  //读取GPS定位PDOP
     mk_wb_taskReadGPSFixExtraPositioningDurationOperation,  //读取L76K_GPS首次定位额外超时时间
+    mk_wb_taskReadGPSGNSSStatelliteDataReportStatusOperation,   //读取L76K_GPS定位成功时上报卫星信号强度开关
     
 #pragma mark - 设备控制参数配置
     mk_wb_taskPowerOffOperation,                        //关机
@@ -278,12 +279,23 @@ typedef NS_ENUM(NSInteger, mk_wb_taskOperationID) {
     mk_wb_taskReadAlarm1ReportIntervalOperation,            //读取Alarm1定位上报间隔
     mk_wb_taskReadAlarm1EventStartOperation,                //读取Alarm1开始事件通知
     mk_wb_taskReadAlarm1EventEndOperation,                  //读取Alarm1结束事件通知
+    mk_wb_taskReadAlarm1ReportingDataLogicOperation,        //读取Alarm1自动退出方式
+    mk_wb_taskReadAlarm1ExitByReportMaxCountOperation,      //读取事件类型1按次数退出状态下定位次数
+    mk_wb_taskReadAlarm1ExitByReportIntervalOperation,      //读取事件类型1按次数退出状态下上报间隔
+    mk_wb_taskReadAlarm1ExitByAlarmMaxDurationOperation,    //读取事件类型1按超时时间退出状态下时长
+    mk_wb_taskReadAlarm1ExitByAlarmReportIntervalOperation, //读取事件类型1按超时时间退出状态下上报间隔
+    
     mk_wb_taskReadAlarm2TriggerModeOperation,               //读取Alarm2触发方式
     mk_wb_taskReadAlarm2ExitTimeOperation,                  //读取Alarm2退出需要长按时间
     mk_wb_taskReadAlarm2PositioningStrategyOperation,       //读取Alarm2定位策略
     mk_wb_taskReadAlarm2ReportIntervalOperation,            //读取Alarm2定位上报间隔
     mk_wb_taskReadAlarm2EventStartOperation,                //读取Alarm2开始事件通知
     mk_wb_taskReadAlarm2EventEndOperation,                  //读取Alarm2结束事件通知
+    mk_wb_taskReadAlarm2ReportingDataLogicOperation,        //读取Alarm2自动退出方式
+    mk_wb_taskReadAlarm2ExitByReportMaxCountOperation,      //读取事件类型2按次数退出状态下定位次数
+    mk_wb_taskReadAlarm2ExitByReportIntervalOperation,      //读取事件类型2按次数退出状态下上报间隔
+    mk_wb_taskReadAlarm2ExitByAlarmMaxDurationOperation,    //读取事件类型2按超时时间退出状态下时长
+    mk_wb_taskReadAlarm2ExitByAlarmReportIntervalOperation, //读取事件类型2按超时时间退出状态下上报间隔
     
 #pragma mark - 设备LoRa参数配置
     mk_wb_taskConfigRegionOperation,                    //配置LoRaWAN的region
@@ -322,12 +334,23 @@ typedef NS_ENUM(NSInteger, mk_wb_taskOperationID) {
     mk_wb_taskConfigAlarm1ReportIntervalOperation,              //配置Alarm1定位上报间隔
     mk_wb_taskConfigAlarm1EventStartOperation,                  //配置Alarm1开始事件通知
     mk_wb_taskConfigAlarm1EventEndOperation,                    //配置Alarm1结束事件通知
+    mk_wb_taskConfigAlarm1ReportingDataLogicOperation,          //配置Alarm1自动退出方式
+    mk_wb_taskConfigAlarm1ExitByReportMaxCountOperation,      //配置事件类型1按次数退出状态下定位次数
+    mk_wb_taskConfigAlarm1ExitByReportIntervalOperation,      //配置事件类型1按次数退出状态下上报间隔
+    mk_wb_taskConfigAlarm1ExitByAlarmMaxDurationOperation,    //配置事件类型1按超时时间退出状态下时长
+    mk_wb_taskConfigAlarm1ExitByAlarmReportIntervalOperation,   //配置事件类型1按超时时间退出状态下上报间隔
+    
     mk_wb_taskConfigAlarm2TriggerModeOperation,                 //配置Alarm2触发方式
     mk_wb_taskConfigAlarm2ExitTimeOperation,                    //配置Alarm2退出长按时间
     mk_wb_taskConfigAlarm2PositioningStrategyOperation,         //配置Alarm2定位策略
     mk_wb_taskConfigAlarm2ReportIntervalOperation,              //配置Alarm2定位上报间隔
     mk_wb_taskConfigAlarm2EventStartOperation,                  //配置Alarm2开始事件通知
     mk_wb_taskConfigAlarm2EventEndOperation,                    //配置Alarm2结束事件通知
+    mk_wb_taskConfigAlarm2ReportingDataLogicOperation,          //配置Alarm2自动退出方式
+    mk_wb_taskConfigAlarm2ExitByReportMaxCountOperation,      //配置事件类型2按次数退出状态下定位次数
+    mk_wb_taskConfigAlarm2ExitByReportIntervalOperation,      //配置事件类型2按次数退出状态下上报间隔
+    mk_wb_taskConfigAlarm2ExitByAlarmMaxDurationOperation,    //配置事件类型2按超时时间退出状态下时长
+    mk_wb_taskConfigAlarm2ExitByAlarmReportIntervalOperation,   //配置事件类型2按超时时间退出状态下上报间隔
     
 #pragma mark - 定位参数配置
     mk_wb_taskConfigGpsLimitUploadStatusOperation,      //配置GPS极限上传开关
@@ -341,4 +364,5 @@ typedef NS_ENUM(NSInteger, mk_wb_taskOperationID) {
     mk_wb_taskConfigGPSFixPositioningTimeoutOperation,      //配置GPS定位超时时间
     mk_wb_taskConfigGPSFixPDOPOperation,                    //配置GPS定位PDOP
     mk_wb_taskConfigGPSFixExtraPositioningDurationOperation,    //配置L76K_GPS首次定位额外超时时间
+    mk_wb_taskConfigGPSGNSSStatelliteDataReportStatusOperation, //配置L76K_GPS定位成功时上报卫星信号强度开关
 };

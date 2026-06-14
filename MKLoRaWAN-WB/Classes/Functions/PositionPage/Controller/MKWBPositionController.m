@@ -43,6 +43,8 @@ mk_textSwitchCellDelegate>
 
 @property (nonatomic, strong)NSMutableArray *section4List;
 
+@property (nonatomic, strong)NSMutableArray *section5List;
+
 @property (nonatomic, strong)NSMutableArray *headerList;
 
 @property (nonatomic, strong)MKWBPositionPageModel *dataModel;
@@ -75,6 +77,10 @@ mk_textSwitchCellDelegate>
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 4) {
         MKTextSwitchCellModel *cellModel = self.section4List[indexPath.row];
+        return [cellModel cellHeightWithContentWidth:kViewWidth];
+    }
+    if (indexPath.section == 5) {
+        MKTextSwitchCellModel *cellModel = self.section5List[indexPath.row];
         return [cellModel cellHeightWithContentWidth:kViewWidth];
     }
     return 44.f;
@@ -132,6 +138,9 @@ mk_textSwitchCellDelegate>
     if (section == 4) {
         return self.section4List.count;
     }
+    if (section == 5) {
+        return ([MKWBConnectModel shared].isV107 ? self.section5List.count : 0);
+    }
     
     return 0;
 }
@@ -159,8 +168,14 @@ mk_textSwitchCellDelegate>
         cell.delegate = self;
         return cell;
     }
+    if (indexPath.section == 4) {
+        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
+        cell.dataModel = self.section4List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
     MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
-    cell.dataModel = self.section4List[indexPath.row];
+    cell.dataModel = self.section5List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -182,6 +197,10 @@ mk_textSwitchCellDelegate>
         [self saveBleFailureReportToDevice:isOn];
         return;
     }
+    if (index == 3) {
+        [self saveGNSSStatelliteDataToDevice:isOn];
+        return;
+    }
 }
 
 #pragma mark - interface
@@ -200,6 +219,9 @@ mk_textSwitchCellDelegate>
         
         MKTextSwitchCellModel *cellModel3 = self.section4List[0];
         cellModel3.isOn = self.dataModel.bleFailure;
+        
+        MKTextSwitchCellModel *cellModel4 = self.section5List[0];
+        cellModel4.isOn = self.dataModel.GNSS;
         
         [self.tableView reloadData];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -266,6 +288,25 @@ mk_textSwitchCellDelegate>
     }];
 }
 
+- (void)saveGNSSStatelliteDataToDevice:(BOOL)isOn {
+    [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
+    @weakify(self);
+    [self.dataModel configGPSGNSSStatelliteDataReportStatus:isOn sucBlock:^{
+        @strongify(self);
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:@"Success"];
+        
+        self.dataModel.GNSS = isOn;
+        MKTextSwitchCellModel *cellModel = self.section5List[0];
+        cellModel.isOn = isOn;
+    } failedBlock:^(NSError * _Nonnull error) {
+        @strongify(self);
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+        [self.tableView reloadData];
+    }];
+}
+
 #pragma mark - loadSections
 - (void)loadSectionDatas {
     [self loadSection0Datas];
@@ -273,8 +314,9 @@ mk_textSwitchCellDelegate>
     [self loadSection2Datas];
     [self loadSection3Datas];
     [self loadSection4Datas];
+    [self loadSection5Datas];
     
-    for (NSInteger i = 0; i < 5; i ++) {
+    for (NSInteger i = 0; i < 6; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -321,6 +363,14 @@ mk_textSwitchCellDelegate>
     cellModel.msg = @"BLE Failure Date Report";
     cellModel.noteMsg = @"*Under the BLE+GPS positioning strategy, whether to report BLE positioning failure data if BLE positioning fails.";
     [self.section4List addObject:cellModel];
+}
+
+- (void)loadSection5Datas {
+    MKTextSwitchCellModel *cellModel = [[MKTextSwitchCellModel alloc] init];
+    cellModel.index = 3;
+    cellModel.msg = @"GNSS Statellite Data Report When Fix Sucessful";
+    cellModel.noteMsg = @"*When GNSS positioning is successful, is satellite signal data also reported?";
+    [self.section5List addObject:cellModel];
 }
 
 #pragma mark - UI
@@ -378,6 +428,13 @@ mk_textSwitchCellDelegate>
         _section4List = [NSMutableArray array];
     }
     return _section4List;
+}
+
+- (NSMutableArray *)section5List {
+    if (!_section5List) {
+        _section5List = [NSMutableArray array];
+    }
+    return _section5List;
 }
 
 - (NSMutableArray *)headerList {

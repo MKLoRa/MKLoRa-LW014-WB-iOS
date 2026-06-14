@@ -19,6 +19,8 @@
 #import "MKHudManager.h"
 #import "MKTextFieldCell.h"
 
+#import "MKWBConnectModel.h"
+
 #import "MKWBLCGpsFixModel.h"
 
 @interface MKWBLCGpsFixController ()<UITableViewDelegate,
@@ -160,7 +162,7 @@ MKTextFieldCellDelegate>
     cellModel2.index = 1;
     cellModel2.msg = @"PDOP";
     cellModel2.textFieldValue = self.dataModel.pdop;
-    cellModel2.textPlaceholder = @"25 ~ 100";
+    cellModel2.textPlaceholder = ([MKWBConnectModel shared].isV107 ? @"5 ~ 100" : @"25 ~ 100");
     cellModel2.textFieldType = mk_realNumberOnly;
     cellModel2.unit = @"x0.1";
     cellModel2.maxLength = 3;
@@ -170,7 +172,7 @@ MKTextFieldCellDelegate>
     cellModel3.index = 2;
     cellModel3.msg = @"Extra Positioning Duration";
     cellModel3.textFieldValue = self.dataModel.duration;
-    cellModel3.textPlaceholder = @"30 ~ 600";
+    cellModel3.textPlaceholder = ([MKWBConnectModel shared].isV107 ? @"0 ~ 600" : @"30 ~ 600");
     cellModel3.textFieldType = mk_realNumberOnly;
     cellModel3.unit = @"s";
     cellModel3.maxLength = 3;

@@ -10,6 +10,8 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKWBConnectModel.h"
+
 #import "MKWBInterface.h"
 #import "MKWBInterface+MKWBConfig.h"
 
@@ -37,6 +39,13 @@
             [self operationFailedBlockWithMsg:@"Read BLE Failure Date Report Error" block:failedBlock];
             return;
         }
+        if ([MKWBConnectModel shared].isV107) {
+            if (![self readGNSSStatellite]) {
+                [self operationFailedBlockWithMsg:@"Read GNSS Statellite Data Report When Fix Sucessful Error" block:failedBlock];
+                return;
+            }
+        }
+        
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -82,6 +91,22 @@
                       failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self configBluetoothFailureReport:isOn]) {
+            [self operationFailedBlockWithMsg:@"Config BLE Failure Date Report Error" block:failedBlock];
+            return;
+        }
+        moko_dispatch_main_safe(^{
+            if (sucBlock) {
+                sucBlock();
+            }
+        });
+    });
+}
+
+- (void)configGPSGNSSStatelliteDataReportStatus:(BOOL)isOn
+                                       sucBlock:(void (^)(void))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock {
+    dispatch_async(self.readQueue, ^{
+        if (![self configGNSSStatellite:isOn]) {
             [self operationFailedBlockWithMsg:@"Config BLE Failure Date Report Error" block:failedBlock];
             return;
         }
@@ -161,6 +186,31 @@
 - (BOOL)configBluetoothFailureReport:(BOOL)isOn {
     __block BOOL success = NO;
     [MKWBInterface wb_configBleFailureDateReport:isOn sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readGNSSStatellite {
+    __block BOOL success = NO;
+    [MKWBInterface wb_readGPSGNSSStatelliteDataReportStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.GNSS = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)configGNSSStatellite:(BOOL)isOn {
+    __block BOOL success = NO;
+    [MKWBInterface wb_configGPSGNSSStatelliteDataReportStatus:isOn sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

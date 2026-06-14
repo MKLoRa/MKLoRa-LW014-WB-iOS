@@ -1173,6 +1173,77 @@
                  failedBlock:failedBlock];
 }
 
++ (void)wb_readAlarmReportingDataLogicWithType:(mk_wb_alarmType)alarmType
+                                      sucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock; {
+    NSString *cmd = (alarmType == mk_wb_alarmType_alarm1 ? @"0686" : @"0696");
+    mk_wb_taskOperationID taskID = (alarmType == mk_wb_alarmType_alarm1 ? mk_wb_taskReadAlarm1ReportingDataLogicOperation : mk_wb_taskReadAlarm2ReportingDataLogicOperation);
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)wb_readAlarmExitByReportMaxCountWithType:(mk_wb_alarmType)alarmType
+                                        sucBlock:(void (^)(id returnData))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0687";
+    mk_wb_taskOperationID taskID = mk_wb_taskReadAlarm1ExitByReportMaxCountOperation;
+    if (alarmType == mk_wb_alarmType_alarm2) {
+        cmd = @"0697";
+        taskID = mk_wb_taskReadAlarm2ExitByReportMaxCountOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)wb_readAlarmExitByReportIntervalWithType:(mk_wb_alarmType)alarmType
+                                        sucBlock:(void (^)(id returnData))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0688";
+    mk_wb_taskOperationID taskID = mk_wb_taskReadAlarm1ExitByReportIntervalOperation;
+    if (alarmType == mk_wb_alarmType_alarm2) {
+        cmd = @"0698";
+        taskID = mk_wb_taskReadAlarm2ExitByReportIntervalOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)wb_readAlarmExitByAlarmMaxDurationWithType:(mk_wb_alarmType)alarmType
+                                          sucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0689";
+    mk_wb_taskOperationID taskID = mk_wb_taskReadAlarm1ExitByAlarmMaxDurationOperation;
+    if (alarmType == mk_wb_alarmType_alarm2) {
+        cmd = @"0699";
+        taskID = mk_wb_taskReadAlarm2ExitByAlarmMaxDurationOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)wb_readAlarmExitByAlarmReportIntervalWithType:(mk_wb_alarmType)alarmType
+                                             sucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"068a";
+    mk_wb_taskOperationID taskID = mk_wb_taskReadAlarm1ExitByAlarmReportIntervalOperation;
+    if (alarmType == mk_wb_alarmType_alarm2) {
+        cmd = @"069a";
+        taskID = mk_wb_taskReadAlarm2ExitByAlarmReportIntervalOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 #pragma mark ****************************************蓝牙定位参数************************************************
 + (void)wb_readGpsLimitUploadStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock {
@@ -1258,6 +1329,14 @@
                                               failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_wb_taskReadGPSFixExtraPositioningDurationOperation
                      cmdFlag:@"0832"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)wb_readGPSGNSSStatelliteDataReportStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                                 failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_wb_taskReadGPSGNSSStatelliteDataReportStatusOperation
+                     cmdFlag:@"0833"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }

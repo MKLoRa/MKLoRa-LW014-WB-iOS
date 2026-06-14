@@ -1107,6 +1107,57 @@ NS_ASSUME_NONNULL_BEGIN
                       sucBlock:(void (^)(void))sucBlock
                    failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Alarm Reporting Data Logic.(V1.0.7)
+/// @param logic logic.
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_configAlarmReportingDataLogic:(mk_wb_alarmReportingDataLogic)logic
+                               alarmType:(mk_wb_alarmType)alarmType
+                                sucBlock:(void (^)(void))sucBlock
+                             failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Exit By Report Count Settings.Max. Report Count.(V1.0.7)
+/// @param count 1~255.
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_configAlarmExitByReportMaxCount:(NSInteger)count
+                                 alarmType:(mk_wb_alarmType)alarmType
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Exit By Report Count Settings.Report Interval.(V1.0.7)
+/// @param interval 10s~600s.
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_configAlarmExitByReportInterval:(NSInteger)interval
+                                 alarmType:(mk_wb_alarmType)alarmType
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// EXit By Alarm Duration Settings.Max. Alarm Duration.(V1.0.7)
+/// @param duration 10s~65535s.
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_configAlarmExitByAlarmMaxDuration:(NSInteger)duration
+                                   alarmType:(mk_wb_alarmType)alarmType
+                                    sucBlock:(void (^)(void))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// EXit By Alarm Duration Settings.Report Interval.(V1.0.7)
+/// @param interval 10s~600s.
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_configAlarmExitByAlarmReportInterval:(NSInteger)interval
+                                      alarmType:(mk_wb_alarmType)alarmType
+                                       sucBlock:(void (^)(void))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock;
+
+
 #pragma mark ****************************************定位参数************************************************
 /// GPS limit upload switch.
 /// @param isOn isOn
@@ -1185,7 +1236,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// L76K GPS Fix PDOP.
 /// - Parameters:
-///   - pdop: 25~100
+///   - pdop: 5~100(V1.0.7)/25~100(Below V1.0.7)
 ///   - sucBlock: Success callback
 ///   - failedBlock: Failure callback
 + (void)wb_configGPSFixPDOP:(NSInteger)pdop
@@ -1194,12 +1245,21 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// L76K GPS Fix Extra Positioning Duration.
 /// - Parameters:
-///   - duration: 30s~600s
+///   - duration: 0s~600s(V1.0.7)/30s~600s(Below V1.0.7)
 ///   - sucBlock: Success callback
 ///   - failedBlock: Failure callback
 + (void)wb_configGPSFixExtraPositioningDuration:(NSInteger)duration
                                        sucBlock:(void (^)(void))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// L76K GPS GNSS Statellite Data Report When Fix Sucessful.(V1.0.7)
+/// - Parameters:
+///   - isOn: isOn
+///   - sucBlock: Success callback
+///   - failedBlock: Failure callback
++ (void)wb_configGPSGNSSStatelliteDataReportStatus:(BOOL)isOn
+                                          sucBlock:(void (^)(void))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock;
 
 
 @end

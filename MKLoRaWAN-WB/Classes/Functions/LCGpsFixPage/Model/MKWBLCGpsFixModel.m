@@ -10,6 +10,8 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKWBConnectModel.h"
+
 #import "MKWBInterface.h"
 #import "MKWBInterface+MKWBConfig.h"
 
@@ -163,10 +165,12 @@
     if (!ValidStr(self.timeout) || [self.timeout integerValue] < 30 || [self.timeout integerValue] > 600) {
         return NO;
     }
-    if (!ValidStr(self.pdop) || [self.pdop integerValue] < 25 || [self.pdop integerValue] > 100) {
+    NSInteger minPdop = ([MKWBConnectModel shared].isV107 ? 5 : 25);
+    if (!ValidStr(self.pdop) || [self.pdop integerValue] < minPdop || [self.pdop integerValue] > 100) {
         return NO;
     }
-    if (!ValidStr(self.duration) || [self.duration integerValue] < 30 || [self.duration integerValue] > 600) {
+    NSInteger minDuration = ([MKWBConnectModel shared].isV107 ? 0 : 30);
+    if (!ValidStr(self.duration) || [self.duration integerValue] < minDuration || [self.duration integerValue] > 600) {
         return NO;
     }
     return YES;

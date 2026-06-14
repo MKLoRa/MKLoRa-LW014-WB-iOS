@@ -66,6 +66,12 @@ typedef NS_ENUM(NSInteger, mk_wb_alarmType) {
     mk_wb_alarmType_alarm2
 };
 
+typedef NS_ENUM(NSInteger, mk_wb_alarmReportingDataLogic) {
+    mk_wb_alarmReportingDataLogic_continuousAlarm,
+    mk_wb_alarmReportingDataLogic_exitByReportCount,
+    mk_wb_alarmReportingDataLogic_exitByAlarmDuration
+};
+
 typedef NS_ENUM(NSInteger, mk_wb_alarmTriggerType) {
     mk_wb_alarmTriggerType_singleClick,
     mk_wb_alarmTriggerType_doubleClicks,
@@ -202,6 +208,9 @@ typedef NS_ENUM(NSInteger, mk_wb_delayResponseStatus) {
 
 @protocol mk_wb_indicatorSettingsProtocol <NSObject>
 
+/// V1.0.7
+@property (nonatomic, assign)BOOL supportDeviceState;
+
 @property (nonatomic, assign)BOOL LowPower;
 @property (nonatomic, assign)BOOL Charging;
 @property (nonatomic, assign)BOOL FullCharge;
@@ -210,6 +219,7 @@ typedef NS_ENUM(NSInteger, mk_wb_delayResponseStatus) {
 @property (nonatomic, assign)BOOL InFix;
 @property (nonatomic, assign)BOOL FixSuccessful;
 @property (nonatomic, assign)BOOL FailToFix;
+@property (nonatomic, assign)BOOL DeviceState;
 
 @end
 

@@ -528,6 +528,14 @@
     index += 2;
     
     BOOL fullCharge = [[content substringWithRange:NSMakeRange(index, 2)] isEqualToString:@"01"];
+    index += 2;
+    
+    BOOL deviceState = NO;
+    
+    if (content.length == 18) {
+        //支持Device State
+        deviceState = [[content substringWithRange:NSMakeRange(index, 2)] isEqualToString:@"01"];
+    }
     
     return @{
         @"charging":@(charging),
@@ -538,6 +546,7 @@
         @"fixSuccessful":@(fixSuccessful),
         @"failToFix":@(failToFix),
         @"broadcast":@(broadcast),
+        @"deviceState":@(deviceState)
     };
 }
 
@@ -554,7 +563,11 @@
     NSString *Charging = (protocol.Charging ? @"01" : @"00");
     NSString *FullCharge = (protocol.FullCharge ? @"01" : @"00");
     
-    return [NSString stringWithFormat:@"%@%@%@%@%@%@%@%@",LowPower,Broadcast,NetworkCheck,InFix,FixSuccessful,FailToFix,Charging,FullCharge];
+    if (!protocol.supportDeviceState) {
+        return [NSString stringWithFormat:@"%@%@%@%@%@%@%@%@",LowPower,Broadcast,NetworkCheck,InFix,FixSuccessful,FailToFix,Charging,FullCharge];
+    }
+    NSString *DeviceState = (protocol.DeviceState ? @"01" : @"00");
+    return [NSString stringWithFormat:@"%@%@%@%@%@%@%@%@%@",LowPower,Broadcast,NetworkCheck,InFix,FixSuccessful,FailToFix,Charging,FullCharge,DeviceState];
 }
 
 + (NSString *)fetchLRPositioningSystemString:(mk_wb_positioningSystem)system {

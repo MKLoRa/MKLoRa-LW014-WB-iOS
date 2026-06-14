@@ -1153,6 +1153,36 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
             @"isOn":@(isOn)
         };
         operationID = mk_wb_taskReadAlarm1EventEndOperation;
+    }else if ([cmd isEqualToString:@"0686"]) {
+        //读取Alarm1自动退出方式
+        resultDic = @{
+            @"logic":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm1ReportingDataLogicOperation;
+    }else if ([cmd isEqualToString:@"0687"]) {
+        //读取事件类型1按次数退出状态下定位次数
+        resultDic = @{
+            @"count":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm1ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0688"]) {
+        //读取事件类型1按次数退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm1ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0689"]) {
+        //读取事件类型1按超时时间退出状态下时长
+        resultDic = @{
+            @"duration":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm1ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"068a"]) {
+        //读取事件类型1按超时时间退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm1ExitByAlarmReportIntervalOperation;
     }else if ([cmd isEqualToString:@"0690"]) {
         //读取Alarm2触发方式
         resultDic = @{
@@ -1191,6 +1221,36 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
             @"isOn":@(isOn)
         };
         operationID = mk_wb_taskReadAlarm2EventEndOperation;
+    }else if ([cmd isEqualToString:@"0696"]) {
+        //读取Alarm2自动退出方式
+        resultDic = @{
+            @"logic":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm2ReportingDataLogicOperation;
+    }else if ([cmd isEqualToString:@"0697"]) {
+        //读取事件类型2按次数退出状态下定位次数
+        resultDic = @{
+            @"count":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm2ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0698"]) {
+        //读取事件类型2按次数退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm2ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0699"]) {
+        //读取事件类型2按超时时间退出状态下时长
+        resultDic = @{
+            @"duration":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm2ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"069a"]) {
+        //读取事件类型2按超时时间退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadAlarm2ExitByAlarmReportIntervalOperation;
     }else if ([cmd isEqualToString:@"0801"]) {
         //读取GPS极限上传开关
         BOOL isOn = ([content isEqualToString:@"01"]);
@@ -1260,6 +1320,13 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
             @"duration":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
         operationID = mk_wb_taskReadGPSFixExtraPositioningDurationOperation;
+    }else if ([cmd isEqualToString:@"0833"]) {
+        //读取L76K_GPS定位成功时上报卫星信号强度开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_wb_taskReadGPSGNSSStatelliteDataReportStatusOperation;
     }
     
     return [self dataParserGetDataSuccess:resultDic operationID:operationID];
@@ -1653,6 +1720,21 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
     }else if ([cmd isEqualToString:@"0685"]) {
         //配置Alarm1结束事件通知
         operationID = mk_wb_taskConfigAlarm1EventEndOperation;
+    }else if ([cmd isEqualToString:@"0686"]) {
+        //配置Alarm1自动退出方式
+        operationID = mk_wb_taskConfigAlarm1ReportingDataLogicOperation;
+    }else if ([cmd isEqualToString:@"0687"]) {
+        //配置事件类型1按次数退出状态下定位次数
+        operationID = mk_wb_taskConfigAlarm1ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0688"]) {
+        //配置事件类型1按次数退出状态下上报间隔
+        operationID = mk_wb_taskConfigAlarm1ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0689"]) {
+        //配置事件类型1按超时时间退出状态下时长
+        operationID = mk_wb_taskConfigAlarm1ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"068a"]) {
+        //配置事件类型1按超时时间退出状态下上报间隔
+        operationID = mk_wb_taskConfigAlarm1ExitByAlarmReportIntervalOperation;
     }else if ([cmd isEqualToString:@"0690"]) {
         //配置Alarm2触发方式
         operationID = mk_wb_taskConfigAlarm2TriggerModeOperation;
@@ -1671,6 +1753,21 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
     }else if ([cmd isEqualToString:@"0695"]) {
         //配置Alarm2结束事件通知
         operationID = mk_wb_taskConfigAlarm2EventEndOperation;
+    }else if ([cmd isEqualToString:@"0696"]) {
+        //配置Alarm2自动退出方式
+        operationID = mk_wb_taskConfigAlarm2ReportingDataLogicOperation;
+    }else if ([cmd isEqualToString:@"0697"]) {
+        //配置事件类型2按次数退出状态下定位次数
+        operationID = mk_wb_taskConfigAlarm2ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0698"]) {
+        //配置事件类型2按次数退出状态下上报间隔
+        operationID = mk_wb_taskConfigAlarm2ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0699"]) {
+        //配置事件类型2按超时时间退出状态下时长
+        operationID = mk_wb_taskConfigAlarm2ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"069a"]) {
+        //配置事件类型2按超时时间退出状态下上报间隔
+        operationID = mk_wb_taskConfigAlarm2ExitByAlarmReportIntervalOperation;
     }else if ([cmd isEqualToString:@"0801"]) {
         //配置GPS极限上传开关
         operationID = mk_wb_taskConfigGpsLimitUploadStatusOperation;
@@ -1704,6 +1801,9 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
     }else if ([cmd isEqualToString:@"0832"]) {
         //配置L76K_GPS首次定位额外超时时间
         operationID = mk_wb_taskConfigGPSFixExtraPositioningDurationOperation;
+    }else if ([cmd isEqualToString:@"0833"]) {
+        //配置L76K_GPS定位成功时上报卫星信号强度开关
+        operationID = mk_wb_taskConfigGPSGNSSStatelliteDataReportStatusOperation;
     }
     
     return [self dataParserGetDataSuccess:@{@"success":@(success)} operationID:operationID];

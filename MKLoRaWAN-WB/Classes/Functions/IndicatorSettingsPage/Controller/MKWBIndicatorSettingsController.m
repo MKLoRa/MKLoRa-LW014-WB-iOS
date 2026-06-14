@@ -18,6 +18,8 @@
 #import "MKTextSwitchCell.h"
 #import "MKTableSectionLineHeader.h"
 
+#import "MKWBConnectModel.h"
+
 #import "MKWBIndicatorSettingsModel.h"
 
 @interface MKWBIndicatorSettingsController ()<UITableViewDelegate,
@@ -33,6 +35,8 @@ mk_textSwitchCellDelegate>
 @property (nonatomic, strong)NSMutableArray *section2List;
 
 @property (nonatomic, strong)NSMutableArray *section3List;
+
+@property (nonatomic, strong)NSMutableArray *section4List;
 
 @property (nonatomic, strong)NSMutableArray *headerList;
 
@@ -90,6 +94,9 @@ mk_textSwitchCellDelegate>
     if (section == 3) {
         return self.section3List.count;
     }
+    if (section == 4) {
+        return ([MKWBConnectModel shared].isV107 ? self.section4List.count : 0);
+    }
     
     return 0;
 }
@@ -104,6 +111,8 @@ mk_textSwitchCellDelegate>
         cellModel = self.section2List[indexPath.row];
     }else if (indexPath.section == 3) {
         cellModel = self.section3List[indexPath.row];
+    }else if (indexPath.section == 4) {
+        cellModel = self.section4List[indexPath.row];
     }
     MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
     cell.dataModel = cellModel;
@@ -172,6 +181,13 @@ mk_textSwitchCellDelegate>
         cellModel.isOn = isOn;
         return;
     }
+    if (index == 8) {
+        //Device State
+        self.dataModel.DeviceState = isOn;
+        MKTextSwitchCellModel *cellModel = self.section4List[0];
+        cellModel.isOn = isOn;
+        return;
+    }
 }
 
 #pragma mark - interface
@@ -209,8 +225,9 @@ mk_textSwitchCellDelegate>
     [self loadSection1Datas];
     [self loadSection2Datas];
     [self loadSection3Datas];
+    [self loadSection4Datas];
     
-    for (NSInteger i = 0; i < 4; i ++) {
+    for (NSInteger i = 0; i < 5; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -274,6 +291,14 @@ mk_textSwitchCellDelegate>
     [self.section3List addObject:cellModel2];
 }
 
+- (void)loadSection4Datas {
+    MKTextSwitchCellModel *cellModel = [[MKTextSwitchCellModel alloc] init];
+    cellModel.index = 8;
+    cellModel.msg = @"Device State";
+    cellModel.isOn = self.dataModel.DeviceState;
+    [self.section4List addObject:cellModel];
+}
+
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Indicator Settings";
@@ -326,6 +351,13 @@ mk_textSwitchCellDelegate>
     return _section3List;
 }
 
+- (NSMutableArray *)section4List {
+    if (!_section4List) {
+        _section4List = [NSMutableArray array];
+    }
+    return _section4List;
+}
+
 - (NSMutableArray *)headerList {
     if (!_headerList) {
         _headerList = [NSMutableArray array];
@@ -336,6 +368,7 @@ mk_textSwitchCellDelegate>
 - (MKWBIndicatorSettingsModel *)dataModel {
     if (!_dataModel) {
         _dataModel = [[MKWBIndicatorSettingsModel alloc] init];
+        _dataModel.supportDeviceState = [MKWBConnectModel shared].isV107;
     }
     return _dataModel;
 }

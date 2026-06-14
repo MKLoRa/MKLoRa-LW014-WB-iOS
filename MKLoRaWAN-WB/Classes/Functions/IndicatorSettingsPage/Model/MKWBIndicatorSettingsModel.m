@@ -63,6 +63,7 @@
         self.FixSuccessful = [returnData[@"result"][@"indicatorSettings"][@"fixSuccessful"] boolValue];
         self.FailToFix = [returnData[@"result"][@"indicatorSettings"][@"failToFix"] boolValue];
         self.Broadcast = [returnData[@"result"][@"indicatorSettings"][@"broadcast"] boolValue];
+        self.DeviceState = [returnData[@"result"][@"indicatorSettings"][@"deviceState"] boolValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

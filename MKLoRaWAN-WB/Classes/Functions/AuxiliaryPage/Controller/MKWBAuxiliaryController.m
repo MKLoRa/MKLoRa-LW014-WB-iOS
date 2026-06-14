@@ -18,9 +18,12 @@
 #import "MKHudManager.h"
 #import "MKSettingTextCell.h"
 
+#import "MKWBConnectModel.h"
+
 #import "MKWBDownlinkController.h"
 #import "MKWBManDownController.h"
 #import "MKWBAlarmFunctionController.h"
+#import "MKWBAlarmFunctionOptionsController.h"
 
 @interface MKWBAuxiliaryController ()<UITableViewDelegate,
 UITableViewDataSource>
@@ -63,6 +66,11 @@ UITableViewDataSource>
     }
     if (indexPath.section == 0 && indexPath.row == 2) {
         //Alarm Function
+        if ([MKWBConnectModel shared].isV107) {
+            MKWBAlarmFunctionOptionsController *vc = [[MKWBAlarmFunctionOptionsController alloc] init];
+            [self.navigationController pushViewController:vc animated:YES];
+            return;
+        }
         MKWBAlarmFunctionController *vc = [[MKWBAlarmFunctionController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;

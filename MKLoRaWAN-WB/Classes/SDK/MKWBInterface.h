@@ -92,6 +92,7 @@ NS_ASSUME_NONNULL_BEGIN
  @"fixSuccessful":@(YES),
  @"failToFix":@(YES),
  @"broadcast":@(YES),
+ @"deviceState":@(YES),     //V1.0.7
  }
  */
 /// @param sucBlock Success callback
@@ -1680,6 +1681,71 @@ NS_ASSUME_NONNULL_BEGIN
                     sucBlock:(void (^)(id returnData))sucBlock
                  failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Alarm Reporting Data Logic.(V1.0.7)
+/*
+    @{
+    @"logic":@"0",     //0:Continuous alarm 1:Exit by report count 2:Exit by alarm duration
+ }
+ */
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readAlarmReportingDataLogicWithType:(mk_wb_alarmType)alarmType
+                                      sucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Exit By Report Count Settings.Max. Report Count.(V1.0.7)
+/*
+    @{
+    @"count":@"10",     //Unit:Times
+ }
+ */
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readAlarmExitByReportMaxCountWithType:(mk_wb_alarmType)alarmType
+                                        sucBlock:(void (^)(id returnData))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Exit By Report Count Settings.Report Interval.(V1.0.7)
+/*
+    @{
+    @"interval":@"10",     //Unit:s
+ }
+ */
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readAlarmExitByReportIntervalWithType:(mk_wb_alarmType)alarmType
+                                        sucBlock:(void (^)(id returnData))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// EXit By Alarm Duration Settings.Max. Alarm Duration.(V1.0.7)
+/*
+    @{
+    @"duration":@"10",     //Unit:s
+ }
+ */
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readAlarmExitByAlarmMaxDurationWithType:(mk_wb_alarmType)alarmType
+                                          sucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// EXit By Alarm Duration Settings.Report Interval.(V1.0.7)
+/*
+    @{
+    @"interval":@"10",     //Unit:s
+ }
+ */
+/// @param alarmType mk_wb_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readAlarmExitByAlarmReportIntervalWithType:(mk_wb_alarmType)alarmType
+                                             sucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock;
+
 #pragma mark ****************************************定位参数************************************************
 /// GPS limit upload switch.
 /*
@@ -1801,6 +1867,17 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param failedBlock Failure callback
 + (void)wb_readGPSFixExtraPositioningDurationWithSucBlock:(void (^)(id returnData))sucBlock
                                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// L76K GPS GNSS Statellite Data Report When Fix Sucessful.(V1.0.7)
+/*
+ @{
+ @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readGPSGNSSStatelliteDataReportStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                                 failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 
