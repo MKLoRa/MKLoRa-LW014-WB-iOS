@@ -58,6 +58,17 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)wb_readMacAddressWithSucBlock:(void (^)(id returnData))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Read the motor state.
+/*
+ @{
+    @"state":@"0"   //@"0":Normal   @"1":Fault
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readMotorStateWithSucBlock:(void (^)(id returnData))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock;
+
 /// Read the time zone of the device.
 /*
  @{
@@ -206,18 +217,22 @@ NS_ASSUME_NONNULL_BEGIN
 /// All Cycles Battery Information.
 /*
  @{
-     @"workTimes":@"65535",         //Device working times.(Unit:s)
-     @"advCount":@"65535",          //The number of Bluetooth broadcasts by the device.
-     @"blePostionTimes":@"11111",       //Bluetooth positioning times.(Unit:s)
-     @"gpsPostionTimes":@"11111",       //GPS positioning times.(Unit:s)
-     @"axisWakeupTimes":@"11111",       //Three-axis sensor wake-up times.(Unit:s)
-     @"motorVibrationTimes":@"100", //Motor's vibration time.(Unit:s)
-     @"redLightTimes":@"100",   //Red indicator light on time.(Unit:s)
-     @"greenLightTimes":@"100",   //Green indicator light on time.(Unit:s)
-     @"blueLightTimes":@"100",   //Blue indicator light on time.(Unit:s)
-     @"loraSendCount":@"10000",     //Number of LoRaWAN transmissions.
-     @"loraPowerConsumption":@"50000",      //Power consumption of LoRaWAN sending and receiving data.(Unit:mAS)
-     @"batteryPower":@"33500"       //Total battery power consumption.(Unit:0.001mAH)
+     @"workTimes":@"65535",              // Device working time (Unit: s)
+     @"advCount":@"65535",               // Number of Bluetooth broadcasts
+     @"blePostionTimes":@"11111",        // Bluetooth positioning duration (Unit: s)
+     @"gpsPostionTimes":@"11111",        // GPS positioning duration (Unit: s)
+     @"axisWakeupTimes":@"11111",        // 3-axis sensor wake-up duration (Unit: s)
+     @"motorVibrationTimes":@"100",      // Motor vibration duration (Unit: s)
+     @"redLightTimes":@"100",            // Red LED on duration (Unit: s)
+     @"greenLightTimes":@"100",          // Green LED on duration (Unit: s)
+     @"blueLightTimes":@"100",           // Blue LED on duration (Unit: s)
+     @"alarm1TotalTime":@"100",          // ALARM1 total trigger duration (Unit: s)
+     @"alarm2TotalTime":@"100",          // ALARM2 total trigger duration (Unit: s)
+     @"motionStationaryTimes":@"100",    // Stationary positioning count in motion mode
+     @"motionMovedTimes":@"100",         // Moving positioning count in motion mode
+     @"loraSendCount":@"10000",          // LoRaWAN transmission count
+     @"loraPowerConsumption":@"50000",   // LoRaWAN Tx/Rx power consumption (Unit: mAS)
+     @"batteryPower":@"33500"            // Total battery power consumption (Unit: 0.001mAH)
  };
  */
 /// @param sucBlock Success callback

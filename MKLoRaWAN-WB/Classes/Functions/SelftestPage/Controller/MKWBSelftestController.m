@@ -20,6 +20,7 @@
 #import "MKAlertView.h"
 #import "MKTableSectionLineHeader.h"
 #import "MKButtonMsgCell.h"
+#import "MKNormalTextCell.h"
 
 #import "MKWBInterface+MKWBConfig.h"
 
@@ -42,6 +43,10 @@ MKButtonMsgCellDelegate>
 @property (nonatomic, strong)NSMutableArray *section2List;
 
 @property (nonatomic, strong)NSMutableArray *section3List;
+
+@property (nonatomic, strong)NSMutableArray *section4List;
+
+@property (nonatomic, strong)NSMutableArray *section5List;
 
 @property (nonatomic, strong)NSMutableArray *headerList;
 
@@ -71,13 +76,16 @@ MKButtonMsgCellDelegate>
         return [cellModel cellHeightWithContentWidth:kViewWidth];;
     }
     if (indexPath.section == 3) {
-        return 335.f;
+        return 450.f;
     }
     
     return 44.f;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    if (section == 5) {
+        return 0.f;
+    }
     return 10.f;
 }
 
@@ -105,6 +113,12 @@ MKButtonMsgCellDelegate>
     if (section == 3) {
         return self.section3List.count;
     }
+    if (section == 4) {
+        return self.section4List.count;
+    }
+    if (section == 5) {
+        return self.section5List.count;
+    }
     
     return 0;
 }
@@ -126,8 +140,19 @@ MKButtonMsgCellDelegate>
         cell.delegate = self;
         return cell;
     }
-    MKWBBatteryInfoCell *cell = [MKWBBatteryInfoCell initCellWithTableView:tableView];
-    cell.dataModel = self.section3List[indexPath.row];
+    if (indexPath.section == 3) {
+        MKWBBatteryInfoCell *cell = [MKWBBatteryInfoCell initCellWithTableView:tableView];
+        cell.dataModel = self.section3List[indexPath.row];
+        return cell;
+    }
+    if (indexPath.section == 4) {
+        MKNormalTextCell *cell = [MKNormalTextCell initCellWithTableView:tableView];
+        cell.dataModel = self.section4List[indexPath.row];
+        return cell;
+    }
+    MKButtonMsgCell *cell = [MKButtonMsgCell initCellWithTableView:tableView];
+    cell.dataModel = self.section5List[indexPath.row];
+    cell.delegate = self;
     return cell;
 }
 
@@ -138,6 +163,11 @@ MKButtonMsgCellDelegate>
     if (index == 0) {
         //Battery Reset
         [self batteryReset];
+        return;
+    }
+    if (index == 1) {
+        //Reset Motor State
+        [self resetMotorState];
         return;
     }
 }
@@ -169,9 +199,32 @@ MKButtonMsgCellDelegate>
         [self.section1List removeAllObjects];
         [self.section2List removeAllObjects];
         [self.section3List removeAllObjects];
+        [self.section4List removeAllObjects];
+        [self.section5List removeAllObjects];
         [self.headerList removeAllObjects];
         [self readDataFromDevice];
     } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
+}
+
+- (void)resetMotorState {
+    [[MKHudManager share] showHUDWithTitle:@"Setting..."
+                                     inView:self.view
+                              isPenetration:NO];
+    [MKWBInterface wb_motorStateResetWithSucBlock:^{
+        [[MKHudManager share] hide];
+        [self.section0List removeAllObjects];
+        [self.section1List removeAllObjects];
+        [self.section2List removeAllObjects];
+        [self.section3List removeAllObjects];
+        [self.section4List removeAllObjects];
+        [self.section5List removeAllObjects];
+        [self.headerList removeAllObjects];
+        [self readDataFromDevice];
+    }
+                                      failedBlock:^(NSError * _Nonnull error) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:error.userInfo[@"errorInfo"]];
     }];
@@ -198,8 +251,10 @@ MKButtonMsgCellDelegate>
     [self loadSection1Datas];
     [self loadSection2Datas];
     [self loadSection3Datas];
+    [self loadSection4Datas];
+    [self loadSection5Datas];
     
-    for (NSInteger i = 0; i < 4; i ++) {
+    for (NSInteger i = 0; i < 6; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -242,6 +297,22 @@ MKButtonMsgCellDelegate>
     [cellModel mk_modelSetWithJSON:self.dataModel.allInfo];
     
     [self.section3List addObject:cellModel];
+}
+
+- (void)loadSection4Datas {
+    MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
+    cellModel.leftMsg = @"Motor State";
+    cellModel.rightMsg = (self.dataModel.motorState == 0 ? @"Normal" : @"Fault");
+    
+    [self.section4List addObject:cellModel];
+}
+
+- (void)loadSection5Datas {
+    MKButtonMsgCellModel *cellModel = [[MKButtonMsgCellModel alloc] init];
+    cellModel.index = 1;
+    cellModel.msg = @"Reset Motor State";
+    cellModel.buttonTitle = @"Reset";
+    [self.section5List addObject:cellModel];
 }
 
 #pragma mark - UI
@@ -292,6 +363,20 @@ MKButtonMsgCellDelegate>
         _section3List = [NSMutableArray array];
     }
     return _section3List;
+}
+
+- (NSMutableArray *)section4List {
+    if (!_section4List) {
+        _section4List = [NSMutableArray array];
+    }
+    return _section4List;
+}
+
+- (NSMutableArray *)section5List {
+    if (!_section5List) {
+        _section5List = [NSMutableArray array];
+    }
+    return _section5List;
 }
 
 - (NSMutableArray *)headerList {

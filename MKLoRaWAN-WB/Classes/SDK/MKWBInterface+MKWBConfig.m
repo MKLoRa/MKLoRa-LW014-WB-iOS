@@ -51,6 +51,15 @@ static NSInteger const maxDataLen = 100;
                    failedBlock:failedBlock];
 }
 
++ (void)wb_motorStateResetWithSucBlock:(void (^)(void))sucBlock
+                           failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ed01001700";
+    [self configDataWithTaskID:mk_wb_taskMotorStateResetOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 + (void)wb_configDeviceTime:(unsigned long)timestamp
                    sucBlock:(void (^)(void))sucBlock
                 failedBlock:(void (^)(NSError *error))failedBlock {
@@ -1766,8 +1775,8 @@ static NSInteger const maxDataLen = 100;
         [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
         return;
     }
-    NSString *timeoutString = [MKBLEBaseSDKAdopter fetchHexValue:timeout byteLen:1];
-    NSString *commandString = [@"ed01067101" stringByAppendingString:timeoutString];
+    NSString *timeoutString = [MKBLEBaseSDKAdopter fetchHexValue:timeout byteLen:2];
+    NSString *commandString = [@"ed01067102" stringByAppendingString:timeoutString];
     [self configDataWithTaskID:mk_wb_taskConfigManDownDetectionTimeoutOperation
                           data:commandString
                       sucBlock:sucBlock

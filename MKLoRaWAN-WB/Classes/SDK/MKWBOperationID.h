@@ -12,6 +12,7 @@ typedef NS_ENUM(NSInteger, mk_wb_taskOperationID) {
     
 #pragma mark - 系统参数读取
     mk_wb_taskReadMacAddressOperation,              //读取mac地址
+    mk_wb_taskReadMotorStateOperation,          //读取马达异常状态
     mk_wb_taskReadTimeZoneOperation,            //读取时区
     mk_wb_taskReadHeartbeatIntervalOperation,   //读取设备心跳间隔
     mk_wb_taskReadIndicatorSettingsOperation,   //读取指示灯开关状态
@@ -137,6 +138,7 @@ typedef NS_ENUM(NSInteger, mk_wb_taskOperationID) {
     mk_wb_taskPowerOffOperation,                        //关机
     mk_wb_taskRestartDeviceOperation,                   //配置设备重新入网
     mk_wb_taskFactoryResetOperation,                    //设备恢复出厂设置
+    mk_wb_taskMotorStateResetOperation,                 //马达异常状态清除
     mk_wb_taskConfigDeviceTimeOperation,                //配置时间戳
     mk_wb_taskConfigTimeZoneOperation,                  //配置时区
     mk_wb_taskConfigHeartbeatIntervalOperation,         //配置设备心跳间隔

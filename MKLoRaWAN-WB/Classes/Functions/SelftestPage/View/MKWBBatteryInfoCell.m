@@ -46,6 +46,15 @@
 
 @property (nonatomic, strong)UILabel *batteryPowerLabel;
 
+// ========== 新增四个Label ==========
+@property (nonatomic, strong)UILabel *alarm1TotalTimeLabel;
+
+@property (nonatomic, strong)UILabel *alarm2TotalTimeLabel;
+
+@property (nonatomic, strong)UILabel *motionStationaryTimesLabel;
+
+@property (nonatomic, strong)UILabel *motionMovedTimesLabel;
+
 @end
 
 @implementation MKWBBatteryInfoCell
@@ -73,6 +82,12 @@
         [self.contentView addSubview:self.redLightTimesLabel];
         [self.contentView addSubview:self.greenLightTimesLabel];
         [self.contentView addSubview:self.blueLightTimesLabel];
+        
+        // ========== 新增四个Label添加到contentView ==========
+        [self.contentView addSubview:self.alarm1TotalTimeLabel];
+        [self.contentView addSubview:self.alarm2TotalTimeLabel];
+        [self.contentView addSubview:self.motionStationaryTimesLabel];
+        [self.contentView addSubview:self.motionMovedTimesLabel];
     }
     return self;
 }
@@ -139,10 +154,38 @@
         make.top.mas_equalTo(self.greenLightTimesLabel.mas_bottom).mas_offset(10.f);
         make.height.mas_equalTo(MKFont(13.f).lineHeight);
     }];
-    [self.loraSendCountLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+    
+    // ========== 新增四个Label的布局 ==========
+    [self.alarm1TotalTimeLabel mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(15.f);
         make.right.mas_equalTo(-15.f);
         make.top.mas_equalTo(self.blueLightTimesLabel.mas_bottom).mas_offset(10.f);
+        make.height.mas_equalTo(MKFont(13.f).lineHeight);
+    }];
+    [self.alarm2TotalTimeLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(15.f);
+        make.right.mas_equalTo(-15.f);
+        make.top.mas_equalTo(self.alarm1TotalTimeLabel.mas_bottom).mas_offset(10.f);
+        make.height.mas_equalTo(MKFont(13.f).lineHeight);
+    }];
+    [self.motionStationaryTimesLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(15.f);
+        make.right.mas_equalTo(-15.f);
+        make.top.mas_equalTo(self.alarm2TotalTimeLabel.mas_bottom).mas_offset(10.f);
+        make.height.mas_equalTo(MKFont(13.f).lineHeight);
+    }];
+    [self.motionMovedTimesLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(15.f);
+        make.right.mas_equalTo(-15.f);
+        make.top.mas_equalTo(self.motionStationaryTimesLabel.mas_bottom).mas_offset(10.f);
+        make.height.mas_equalTo(MKFont(13.f).lineHeight);
+    }];
+    
+    // 原有布局继续
+    [self.loraSendCountLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(15.f);
+        make.right.mas_equalTo(-15.f);
+        make.top.mas_equalTo(self.motionMovedTimesLabel.mas_bottom).mas_offset(10.f);
         make.height.mas_equalTo(MKFont(13.f).lineHeight);
     }];
     [self.loraPowerLabel mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -169,13 +212,20 @@
     self.msgLabel.text = SafeStr(_dataModel.msg);
     self.workTimeLabel.text = [SafeStr(_dataModel.workTimes) stringByAppendingString:@" s"];
     self.advCountLabel.text = [SafeStr(_dataModel.advCount) stringByAppendingString:@" times"];
-    self.blePostionLabel.text = [SafeStr(_dataModel.blePostionTimes) stringByAppendingString:@"s"];
-    self.gpsPostionLabel.text = [SafeStr(_dataModel.gpsPostionTimes) stringByAppendingString:@"s"];
-    self.axisPostionLabel.text = [SafeStr(_dataModel.axisWakeupTimes) stringByAppendingString:@"s"];
-    self.motorVibrationTimesLabel.text = [SafeStr(_dataModel.motorVibrationTimes) stringByAppendingString:@"s"];
-    self.redLightTimesLabel.text = [SafeStr(_dataModel.redLightTimes) stringByAppendingString:@"s"];
-    self.greenLightTimesLabel.text = [SafeStr(_dataModel.greenLightTimes) stringByAppendingString:@"s"];
-    self.blueLightTimesLabel.text = [SafeStr(_dataModel.blueLightTimes) stringByAppendingString:@"s"];
+    self.blePostionLabel.text = [SafeStr(_dataModel.blePostionTimes) stringByAppendingString:@" s"];
+    self.gpsPostionLabel.text = [SafeStr(_dataModel.gpsPostionTimes) stringByAppendingString:@" s"];
+    self.axisPostionLabel.text = [SafeStr(_dataModel.axisWakeupTimes) stringByAppendingString:@" s"];
+    self.motorVibrationTimesLabel.text = [SafeStr(_dataModel.motorVibrationTimes) stringByAppendingString:@" s"];
+    self.redLightTimesLabel.text = [SafeStr(_dataModel.redLightTimes) stringByAppendingString:@" s"];
+    self.greenLightTimesLabel.text = [SafeStr(_dataModel.greenLightTimes) stringByAppendingString:@" s"];
+    self.blueLightTimesLabel.text = [SafeStr(_dataModel.blueLightTimes) stringByAppendingString:@" s"];
+    
+    // ========== 新增四个Label赋值 ==========
+    self.alarm1TotalTimeLabel.text = [SafeStr(_dataModel.alarm1TotalTime) stringByAppendingString:@" s"];
+    self.alarm2TotalTimeLabel.text = [SafeStr(_dataModel.alarm2TotalTime) stringByAppendingString:@" s"];
+    self.motionStationaryTimesLabel.text = [SafeStr(_dataModel.motionStationaryTimes) stringByAppendingString:@" times"];
+    self.motionMovedTimesLabel.text = [SafeStr(_dataModel.motionMovedTimes) stringByAppendingString:@" times"];
+    
     self.loraSendCountLabel.text = [SafeStr(_dataModel.loraSendCount) stringByAppendingString:@" times"];
     self.loraPowerLabel.text = [SafeStr(_dataModel.loraPowerConsumption) stringByAppendingString:@" mAS"];
     self.batteryPowerLabel.text = [NSString stringWithFormat:@"%.3f %@",([_dataModel.batteryPower integerValue] * 0.001),@"mAH"];
@@ -274,6 +324,35 @@
         _greenLightTimesLabel = [self fetchValueLabel];
     }
     return _greenLightTimesLabel;
+}
+
+// ========== 新增四个Label的getter ==========
+- (UILabel *)alarm1TotalTimeLabel {
+    if (!_alarm1TotalTimeLabel) {
+        _alarm1TotalTimeLabel = [self fetchValueLabel];
+    }
+    return _alarm1TotalTimeLabel;
+}
+
+- (UILabel *)alarm2TotalTimeLabel {
+    if (!_alarm2TotalTimeLabel) {
+        _alarm2TotalTimeLabel = [self fetchValueLabel];
+    }
+    return _alarm2TotalTimeLabel;
+}
+
+- (UILabel *)motionStationaryTimesLabel {
+    if (!_motionStationaryTimesLabel) {
+        _motionStationaryTimesLabel = [self fetchValueLabel];
+    }
+    return _motionStationaryTimesLabel;
+}
+
+- (UILabel *)motionMovedTimesLabel {
+    if (!_motionMovedTimesLabel) {
+        _motionMovedTimesLabel = [self fetchValueLabel];
+    }
+    return _motionMovedTimesLabel;
 }
 
 - (UILabel *)fetchValueLabel {

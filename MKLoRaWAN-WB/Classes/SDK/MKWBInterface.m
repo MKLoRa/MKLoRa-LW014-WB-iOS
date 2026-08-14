@@ -73,6 +73,14 @@
                  failedBlock:failedBlock];
 }
 
++ (void)wb_readMotorStateWithSucBlock:(void (^)(id returnData))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_wb_taskReadMotorStateOperation
+                     cmdFlag:@"0016"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)wb_readTimeZoneWithSucBlock:(void (^)(id returnData))sucBlock
                         failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_wb_taskReadTimeZoneOperation

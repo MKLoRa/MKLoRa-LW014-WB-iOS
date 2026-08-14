@@ -38,6 +38,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *batteryPower;
 
+// ========== 新增四个属性 ==========
+@property (nonatomic, copy)NSString *alarm1TotalTime;       // ALARM1累计触发时长
+@property (nonatomic, copy)NSString *alarm2TotalTime;       // ALARM2累计触发时长
+@property (nonatomic, copy)NSString *motionStationaryTimes; // 运动模式静止定位次数
+@property (nonatomic, copy)NSString *motionMovedTimes;      // 运动模式运动定位次数
+
 @end
 
 @interface MKWBBatteryInfoCell : MKBaseCell

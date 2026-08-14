@@ -36,6 +36,10 @@
             [self operationFailedBlockWithMsg:@"Read All Cycle Battery Information Error" block:failedBlock];
             return;
         }
+        if (![self readMotorState]) {
+            [self operationFailedBlockWithMsg:@"Read Motor State Information Error" block:failedBlock];
+            return;
+        }
         
         moko_dispatch_main_safe(^{
             sucBlock();
@@ -77,6 +81,19 @@
     [MKWBInterface wb_readAllCycleBatteryInformationWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.allInfo = returnData[@"result"];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readMotorState {
+    __block BOOL success = NO;
+    [MKWBInterface wb_readMotorStateWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.motorState = [returnData[@"result"][@"state"] integerValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

@@ -148,6 +148,12 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
         NSString *macAddress = [NSString stringWithFormat:@"%@:%@:%@:%@:%@:%@",[content substringWithRange:NSMakeRange(0, 2)],[content substringWithRange:NSMakeRange(2, 2)],[content substringWithRange:NSMakeRange(4, 2)],[content substringWithRange:NSMakeRange(6, 2)],[content substringWithRange:NSMakeRange(8, 2)],[content substringWithRange:NSMakeRange(10, 2)]];
         resultDic = @{@"macAddress":[macAddress uppercaseString]};
         operationID = mk_wb_taskReadMacAddressOperation;
+    }else if ([cmd isEqualToString:@"0016"]) {
+        //读取马达异常状态
+        resultDic = @{
+            @"state":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_wb_taskReadMotorStateOperation;
     }else if ([cmd isEqualToString:@"0021"]) {
         //读取时区
         resultDic = @{
@@ -278,6 +284,18 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
         NSString *blueLightTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
         index += 8;
         
+        NSString *alarm1TotalTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *alarm2TotalTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *motionStationaryTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *motionMovedTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
         NSString *loraSendCount = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
         index += 8;
         
@@ -297,6 +315,10 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
             @"redLightTimes":redLightTimes,
             @"greenLightTimes":greenLightTimes,
             @"blueLightTimes":blueLightTimes,
+            @"alarm1TotalTime":alarm1TotalTime,
+            @"alarm2TotalTime":alarm2TotalTime,
+            @"motionStationaryTimes":motionStationaryTimes,
+            @"motionMovedTimes":motionMovedTimes,
             @"loraSendCount":loraSendCount,
             @"loraPowerConsumption":loraPowerConsumption,
             @"batteryPower":batteryPower,
@@ -1345,6 +1367,9 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
     }else if ([cmd isEqualToString:@"0002"]) {
         //恢复出厂设置
         operationID = mk_wb_taskFactoryResetOperation;
+    }else if ([cmd isEqualToString:@"0017"]) {
+        //马达异常状态清除
+        operationID = mk_wb_taskMotorStateResetOperation;
     }else if ([cmd isEqualToString:@"0020"]) {
         //配置时间戳
         operationID = mk_wb_taskConfigDeviceTimeOperation;
