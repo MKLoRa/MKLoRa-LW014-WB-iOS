@@ -1548,8 +1548,6 @@ NS_ASSUME_NONNULL_BEGIN
 /*
  @{
      @"isOn":@(YES),    //Man Down Detection Status
-    @"notifyEventOnManDownStart":@(YES),
-    @"notifyEventOnManDownEnd":@(YES),
  };
 */
 /// @param sucBlock Success callback
@@ -1595,6 +1593,28 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param failedBlock Failure callback
 + (void)wb_readManDownDetectionReportIntervalWithSucBlock:(void (^)(id returnData))sucBlock
                                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Notify Event On Man Down Start.
+/*
+ @{
+    @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readNotifyEventOnManDownStartWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Notify Event On Man Down End.
+/*
+ @{
+    @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_readNotifyEventOnManDownEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock;
 
 /// Alarm Trigger Mode
 /*

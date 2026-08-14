@@ -275,6 +275,8 @@ typedef NS_ENUM(NSInteger, mk_wb_taskOperationID) {
     mk_wb_taskReadManDownDetectionTimeoutOperation,            //读取Man Down检测超时时间
     mk_wb_taskReadManDownDetectionStrategyOperation,        //读取Man Down定位策略
     mk_wb_taskReadManDownDetectionReportIntervalOperation,  //读取Man Down的定位数据上报间隔
+    mk_wb_taskReadNotifyEventOnManDownStartOperation,       //读取ManDown开始事件开关
+    mk_wb_taskReadNotifyEventOnManDownEndOperation,       //读取ManDown结束事件开关
     mk_wb_taskReadAlarm1TriggerModeOperation,               //读取Alarm1触发方式
     mk_wb_taskReadAlarm1ExitTimeOperation,                  //读取Alarm1退出需要长按时间
     mk_wb_taskReadAlarm1PositioningStrategyOperation,       //读取Alarm1定位策略
@@ -330,6 +332,8 @@ typedef NS_ENUM(NSInteger, mk_wb_taskOperationID) {
     mk_wb_taskConfigManDownDetectionTimeoutOperation,              //配置Man Down检测超时时间
     mk_wb_taskConfigManDownPositioningStrategyyOperation,       //配置Man Down定位策略
     mk_wb_taskConfigManDownDetectionReportIntervalOperation,    //Man Down的定位数据上报间隔
+    mk_wb_taskConfigNotifyEventOnManDownStartOperation,         //配置ManDown开始事件开关
+    mk_wb_taskConfigNotifyEventOnManDownEndOperation,         //配置ManDown结束事件开关
     mk_wb_taskConfigAlarm1TriggerModeOperation,                 //配置Alarm1触发方式
     mk_wb_taskConfigAlarm1ExitTimeOperation,                    //配置Alarm1退出长按时间
     mk_wb_taskConfigAlarm1PositioningStrategyOperation,         //配置Alarm1定位策略

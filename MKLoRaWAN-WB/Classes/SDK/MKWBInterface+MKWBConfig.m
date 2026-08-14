@@ -1755,13 +1755,9 @@ static NSInteger const maxDataLen = 100;
 }
 
 + (void)wb_configManDownDetectionStatus:(BOOL)isOn
-              notifyEventOnManDownStart:(BOOL)notifyEventOnManDownStart
-                notifyEventOnManDownEnd:(BOOL)notifyEventOnManDownEnd
                                sucBlock:(void (^)(void))sucBlock
                             failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *binary = [NSString stringWithFormat:@"%@%@%@%@",@"00000",(notifyEventOnManDownEnd ? @"1" : @"0"),(notifyEventOnManDownStart ? @"1" : @"0"),(isOn ? @"1" : @"0")];
-    
-    NSString *commandString = [@"ed01067001" stringByAppendingString:[MKBLEBaseSDKAdopter getHexByBinary:binary]];
+    NSString *commandString = (isOn ? @"ed0106700101" : @"ed0106700100");
     [self configDataWithTaskID:mk_wb_taskConfigManDownDetectionStatusOperation
                           data:commandString
                       sucBlock:sucBlock
@@ -1804,6 +1800,26 @@ static NSInteger const maxDataLen = 100;
     NSString *intervalString = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
     NSString *commandString = [@"ed01067302" stringByAppendingString:intervalString];
     [self configDataWithTaskID:mk_wb_taskConfigManDownDetectionReportIntervalOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)wb_configNotifyEventOnManDownStart:(BOOL)isOn
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0106740101" : @"ed0106740100");
+    [self configDataWithTaskID:mk_wb_taskConfigNotifyEventOnManDownStartOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)wb_configNotifyEventOnManDownEnd:(BOOL)isOn
+                                sucBlock:(void (^)(void))sucBlock
+                             failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0106750101" : @"ed0106750100");
+    [self configDataWithTaskID:mk_wb_taskConfigNotifyEventOnManDownEndOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];

@@ -1115,6 +1115,22 @@
                  failedBlock:failedBlock];
 }
 
++ (void)wb_readNotifyEventOnManDownStartWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_wb_taskReadNotifyEventOnManDownStartOperation
+                     cmdFlag:@"0674"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)wb_readNotifyEventOnManDownEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_wb_taskReadNotifyEventOnManDownEndOperation
+                     cmdFlag:@"0675"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)wb_readAlarmTriggerMode:(mk_wb_alarmType)alarmType
                        sucBlock:(void (^)(id returnData))sucBlock
                     failedBlock:(void (^)(NSError *error))failedBlock {

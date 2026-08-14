@@ -1019,13 +1019,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Configure  Man Down Detection.
 /// @param isOn isOn
-/// @param notifyEventOnManDownStart Notify Event On Man Down Start
-/// @param notifyEventOnManDownEnd Notify Event On Man Down End
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
 + (void)wb_configManDownDetectionStatus:(BOOL)isOn
-              notifyEventOnManDownStart:(BOOL)notifyEventOnManDownStart
-                notifyEventOnManDownEnd:(BOOL)notifyEventOnManDownEnd
                                sucBlock:(void (^)(void))sucBlock
                             failedBlock:(void (^)(NSError *error))failedBlock;
 
@@ -1052,6 +1048,22 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)wb_configManDownDetectionReportInterval:(NSInteger)interval
                                        sucBlock:(void (^)(void))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Notify Event On Man Down Start.
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_configNotifyEventOnManDownStart:(BOOL)isOn
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Notify Event On Man Down End.
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)wb_configNotifyEventOnManDownEnd:(BOOL)isOn
+                                sucBlock:(void (^)(void))sucBlock
+                             failedBlock:(void (^)(NSError *error))failedBlock;
 
 /// Configure ManDown Detection Report Interval.
 /// @param interval 10s~600s

@@ -41,6 +41,15 @@
             [self operationFailedBlockWithMsg:@"Read Man Down Detection Report Interval Error" block:failedBlock];
             return;
         }
+        if (![self readNotifyEventOnManDownStart]) {
+            [self operationFailedBlockWithMsg:@"Read Notify Event On Man Down Start Error" block:failedBlock];
+            return;
+        }
+        if (![self readNotifyEventOnManDownEnd]) {
+            [self operationFailedBlockWithMsg:@"Read Notify Event On Man Down End Error" block:failedBlock];
+            return;
+        }
+        
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -71,6 +80,15 @@
             [self operationFailedBlockWithMsg:@"Config Man Down Detection Report Interval Error" block:failedBlock];
             return;
         }
+        if (![self configNotifyEventOnManDownStart]) {
+            [self operationFailedBlockWithMsg:@"Config Notify Event On Man Down Start Error" block:failedBlock];
+            return;
+        }
+        if (![self configNotifyEventOnManDownEnd]) {
+            [self operationFailedBlockWithMsg:@"Config Notify Event On Man Down End Error" block:failedBlock];
+            return;
+        }
+        
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -85,8 +103,8 @@
     [MKWBInterface wb_readManDownDetectionWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.isOn = [returnData[@"result"][@"isOn"] boolValue];
-        self.startIsOn = [returnData[@"result"][@"notifyEventOnManDownStart"] boolValue];
-        self.endIsOn = [returnData[@"result"][@"notifyEventOnManDownEnd"] boolValue];
+//        self.startIsOn = [returnData[@"result"][@"notifyEventOnManDownStart"] boolValue];
+//        self.endIsOn = [returnData[@"result"][@"notifyEventOnManDownEnd"] boolValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -97,7 +115,7 @@
 
 - (BOOL)configManDownDetection {
     __block BOOL success = NO;
-    [MKWBInterface wb_configManDownDetectionStatus:self.isOn notifyEventOnManDownStart:self.startIsOn notifyEventOnManDownEnd:self.endIsOn sucBlock:^{
+    [MKWBInterface wb_configManDownDetectionStatus:self.isOn sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -173,6 +191,56 @@
 - (BOOL)configDetectionReportInterval {
     __block BOOL success = NO;
     [MKWBInterface wb_configManDownDetectionReportInterval:[self.interval integerValue] sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readNotifyEventOnManDownStart {
+    __block BOOL success = NO;
+    [MKWBInterface wb_readNotifyEventOnManDownStartWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.startIsOn = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)configNotifyEventOnManDownStart {
+    __block BOOL success = NO;
+    [MKWBInterface wb_configNotifyEventOnManDownStart:self.startIsOn sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readNotifyEventOnManDownEnd {
+    __block BOOL success = NO;
+    [MKWBInterface wb_readNotifyEventOnManDownEndWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.endIsOn = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)configNotifyEventOnManDownEnd {
+    __block BOOL success = NO;
+    [MKWBInterface wb_configNotifyEventOnManDownEnd:self.endIsOn sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

@@ -1107,15 +1107,9 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
         operationID = mk_wb_taskReadDownlinkPositioningStrategyOperation;
     }else if ([cmd isEqualToString:@"0670"]) {
         //读取闲置功能使能
-        NSString *binary = [MKBLEBaseSDKAdopter binaryByhex:content];
-        
-        BOOL isOn = ([[binary substringWithRange:NSMakeRange(7, 1)] isEqualToString:@"1"]);
-        BOOL notifyEventOnManDownStart = ([[binary substringWithRange:NSMakeRange(6, 1)] isEqualToString:@"1"]);
-        BOOL notifyEventOnManDownEnd = ([[binary substringWithRange:NSMakeRange(5, 1)] isEqualToString:@"1"]);
+        BOOL isOn = ([content isEqualToString:@"01"]);
         resultDic = @{
             @"isOn":@(isOn),
-            @"notifyEventOnManDownStart":@(notifyEventOnManDownStart),
-            @"notifyEventOnManDownEnd":@(notifyEventOnManDownEnd)
         };
         operationID = mk_wb_taskReadManDownDetectionOperation;
     }else if ([cmd isEqualToString:@"0671"]) {
@@ -1137,6 +1131,20 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
             @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
         operationID = mk_wb_taskReadManDownDetectionReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0674"]) {
+        //读取ManDown开始事件开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn),
+        };
+        operationID = mk_wb_taskReadNotifyEventOnManDownStartOperation;
+    }else if ([cmd isEqualToString:@"0675"]) {
+        //读取ManDown结束事件开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn),
+        };
+        operationID = mk_wb_taskReadNotifyEventOnManDownEndOperation;
     }else if ([cmd isEqualToString:@"0680"]) {
         //读取Alarm1触发方式
         resultDic = @{
@@ -1727,6 +1735,12 @@ NSString *const mk_wb_contentKey = @"mk_wb_contentKey";
     }else if ([cmd isEqualToString:@"0673"]) {
         //Man Down的定位数据上报间隔
         operationID = mk_wb_taskConfigManDownDetectionReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0674"]) {
+        //配置ManDown开始事件开关
+        operationID = mk_wb_taskConfigNotifyEventOnManDownStartOperation;
+    }else if ([cmd isEqualToString:@"0675"]) {
+        //配置ManDown结束事件开关
+        operationID = mk_wb_taskConfigNotifyEventOnManDownEndOperation;
     }else if ([cmd isEqualToString:@"0680"]) {
         //配置Alarm1触发方式
         operationID = mk_wb_taskConfigAlarm1TriggerModeOperation;
