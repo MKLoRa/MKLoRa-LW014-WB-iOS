@@ -1,0 +1,1 @@
+../Functions/LoRaApplicationPage/Model/MKWBLoRaAppSettingModel.h
