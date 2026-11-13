@@ -7,10 +7,14 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MKFilterByRawDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKWBFilterByRawDataModel : NSObject
+@interface MKWBFilterByRawDataModel : NSObject<MKFilterByRawDataProtocol>
+
+/// 导航栏标题
+@property (nonatomic, copy) NSString *pageTitle;
 
 @property (nonatomic, assign)BOOL iBeacon;
 
@@ -39,8 +43,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign)BOOL nanoBeacon;
 
 @property (nonatomic, assign)BOOL other;
-
-- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 

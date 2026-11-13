@@ -8,10 +8,20 @@
 
 #import "MKWBBleFixDataModel.h"
 
+#import <UIKit/UIKit.h>
+
 #import "MKMacroDefines.h"
+
+#import "MKFilterByMacController.h"
+#import "MKFilterByAdvNameController.h"
+#import "MKFilterByRawDataController.h"
 
 #import "MKWBInterface.h"
 #import "MKWBInterface+MKWBConfig.h"
+
+#import "MKWBFilterByMacModel.h"
+#import "MKWBFilterByAdvNameModel.h"
+#import "MKWBFilterByRawDataModel.h"
 
 @interface MKWBBleFixDataModel ()
 
@@ -22,6 +32,112 @@
 @end
 
 @implementation MKWBBleFixDataModel
+
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        _pageTitle = @"Bluetooth Fix";
+        _saveIconName = @"wb_slotSaveIcon";
+    }
+    return self;
+}
+
+#pragma mark - MKFilterBleFixProtocol
+
+#pragma mark - section0 text field callbacks
+
+- (void)timeoutTextFieldValueChanged:(NSString *)value {
+    self.timeout = value;
+}
+
+- (void)numberOfMACTextFieldValueChanged:(NSString *)value {
+    self.number = value;
+}
+
+#pragma mark - section1 filter relationship callbacks
+
+- (NSArray<NSString *> *)priorityDataList {
+    return @[@"Time Priority", @"RSSI Priority"];
+}
+
+/// WB 没有 PHY 接口，但 Protocol 要求实现；返回一个占位数组
+- (NSArray<NSString *> *)phyDataList {
+    return @[@"1M PHY (BLE 4.x)",
+             @"1M PHY (BLE 5)",
+             @"1M PHY (BLE 4.x + BLE 5)",
+             @"Coded PHY(BLE 5)"];
+}
+
+- (void)priorityChanged:(NSInteger)dataListIndex {
+    self.priority = dataListIndex;
+}
+
+/// WB 没有 PHY 接口，空实现
+- (void)phyChanged:(NSInteger)dataListIndex {
+    self.phy = dataListIndex;
+}
+
+#pragma mark - section2 slider callback
+
+- (void)rssiSliderValueChanged:(NSInteger)value {
+    self.rssi = value;
+}
+
+#pragma mark - section3 filter relationship callback
+
+- (NSArray<NSString *> *)relationshipDataList {
+    return @[@"Null",
+             @"Only MAC",
+             @"Only ADV Name",
+             @"Only Raw Data",
+             @"ADV Name & Raw Data",
+             @"MAC & ADV Name & Raw Data",
+             @"ADV Name | Raw Data"];
+}
+
+- (void)relationshipChanged:(NSInteger)dataListIndex {
+    self.relationship = dataListIndex;
+}
+
+#pragma mark - section4 push controllers
+
+- (void)pushFilterByMACControllerWithNav:(UINavigationController *)nav {
+    MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
+    MKWBFilterByMacModel *model = [[MKWBFilterByMacModel alloc] init];
+    model.pageTitle = @"Filter by MAC";
+    vc.protocol = model;
+    [nav pushViewController:vc animated:YES];
+}
+
+- (void)pushFilterByAdvNameControllerWithNav:(UINavigationController *)nav {
+    MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
+    MKWBFilterByAdvNameModel *model = [[MKWBFilterByAdvNameModel alloc] init];
+    model.pageTitle = @"Filter by ADV Name";
+    vc.protocol = model;
+    [nav pushViewController:vc animated:YES];
+}
+
+- (void)pushFilterByRawDataControllerWithNav:(UINavigationController *)nav {
+    MKWBFilterByRawDataModel *model = [[MKWBFilterByRawDataModel alloc] init];
+    MKFilterByRawDataController *vc = [[MKFilterByRawDataController alloc] initWithProtocol:model];
+    [nav pushViewController:vc animated:YES];
+}
+
+#pragma mark - section5: WB 没有 Report Contents
+
+- (BOOL)hasPayloadContentsSection {
+    return NO;
+}
+
+- (NSString *)payloadContentsTitle {
+    return @"";
+}
+
+- (void)pushPayloadContentsControllerWithNav:(UINavigationController *)nav {
+    // WB 不支持 section5
+}
+
+#pragma mark - interface
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -87,7 +203,8 @@
     });
 }
 
-#pragma mark - interface
+#pragma mark - private read methods
+
 - (BOOL)readBlePositioningTimeout {
     __block BOOL success = NO;
     [MKWBInterface wb_readBlePositioningTimeoutWithSucBlock:^(id  _Nonnull returnData) {
@@ -214,6 +331,7 @@
 }
 
 #pragma mark - private method
+
 - (void)operationFailedBlockWithMsg:(NSString *)msg block:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{
         NSError *error = [[NSError alloc] initWithDomain:@"BleFixParams"
@@ -237,6 +355,7 @@
 }
 
 #pragma mark - getter
+
 - (dispatch_semaphore_t)semaphore {
     if (!_semaphore) {
         _semaphore = dispatch_semaphore_create(0);
