@@ -7,11 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "MKFilterByRawDataProtocol.h"
+#import "MKWBFilterByRawDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKWBFilterByRawDataModel : NSObject<MKFilterByRawDataProtocol>
+@interface MKWBFilterByRawDataModel : NSObject<MKWBFilterByRawDataProtocol>
 
 /// 导航栏标题
 @property (nonatomic, copy) NSString *pageTitle;
