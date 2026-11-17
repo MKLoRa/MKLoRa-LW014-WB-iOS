@@ -36,7 +36,7 @@ let package = Package(
                 "MKCustomUIModule",
                 .product(name: "FMDB", package: "fmdb"),
                 "MKFilterPagesModule",
-                "MKLoRaCommonModule",
+                .product(name: "MKLoRaCommonModule", package: "LoRaCommonModule"),
                 .product(name: "NordicDFU", package: "ios-dfu-library"),
             ],
             path: "MKLoRaWAN-WB",
