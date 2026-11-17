@@ -16,7 +16,7 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBaseBleModule.git", from: "1.1.6"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.19"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/MKLoRaDeviceModePageModule.git", from: "0.0.11"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.0.10"),
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
     ],
     targets: [
@@ -36,7 +36,7 @@ let package = Package(
                 "MKCustomUIModule",
                 .product(name: "FMDB", package: "fmdb"),
                 "MKFilterPagesModule",
-                "MKLoRaDeviceModePageModule",
+                .product(name: "MKLoRaCommonModule", package: "LoRaCommonModule"),
                 .product(name: "NordicDFU", package: "ios-dfu-library"),
             ],
             path: "MKLoRaWAN-WB",
