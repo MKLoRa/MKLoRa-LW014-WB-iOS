@@ -149,4 +149,9 @@
     return _readQueue;
 }
 
+
+- (NSInteger)maxPointList {
+    return 10;
+}
+
 @end
