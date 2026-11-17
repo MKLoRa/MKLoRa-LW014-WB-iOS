@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MKLoRaSettingPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKWBLoRaSettingModel : NSObject
+@interface MKWBLoRaSettingModel : NSObject<MKLoRaSettingPageProtocol>
 
 //1:ABP,2:OTAA
 @property (nonatomic, assign)NSInteger modem;
