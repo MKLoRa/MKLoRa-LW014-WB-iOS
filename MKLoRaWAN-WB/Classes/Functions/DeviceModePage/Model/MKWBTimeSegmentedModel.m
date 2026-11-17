@@ -44,15 +44,26 @@
     });
 }
 
-- (void)configData:(NSArray <MKWBTimeSegmentedTimePeriodModel *>*)pointList
+- (void)configData:(NSArray <MKLoRaTimeSegmentedTimePeriodModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock {
+    NSMutableArray *tempPointList = [NSMutableArray array];
+    for (MKLoRaTimeSegmentedTimePeriodModel *point in pointList) {
+        MKWBTimeSegmentedTimePeriodModel *model = [[MKWBTimeSegmentedTimePeriodModel alloc] init];
+        model.startHour = point.startHour;
+        model.startMinuteGear = point.startMinuteGear;
+        model.endHour = point.endHour;
+        model.endMinuteGear = point.endMinuteGear;
+        model.interval = point.interval;
+        [tempPointList addObject:model];
+    }
+    NSArray *configList = [NSArray arrayWithArray:tempPointList];
     dispatch_async(self.readQueue, ^{
         if (![self configStrategy]) {
             [self operationFailedBlockWithMsg:@"Config Positioning Strategy Error" block:failedBlock];
             return;
         }
-        if (![self configReportingTimePoint:pointList]) {
+        if (![self configReportingTimePoint:configList]) {
             [self operationFailedBlockWithMsg:@"Config Reporting Time Point Error" block:failedBlock];
             return;
         }
@@ -98,7 +109,7 @@
         NSMutableArray *tempList= [NSMutableArray array];
         for (NSInteger i = 0; i < pointList.count; i ++) {
             NSDictionary *params = pointList[i];
-            MKWBTimeSegmentedTimePeriodModel *pointModel = [[MKWBTimeSegmentedTimePeriodModel alloc] init];
+            MKLoRaTimeSegmentedTimePeriodModel *pointModel = [[MKLoRaTimeSegmentedTimePeriodModel alloc] init];
             pointModel.startHour = [params[@"startHour"] integerValue];
             pointModel.startMinuteGear = [params[@"startMinuteGear"] integerValue];
             pointModel.endHour = [params[@"endHour"] integerValue];
@@ -150,6 +161,11 @@
         _readQueue = dispatch_queue_create("TimeSegmentedModeQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+
+- (NSInteger)maxPointList {
+    return 3;
 }
 
 @end
