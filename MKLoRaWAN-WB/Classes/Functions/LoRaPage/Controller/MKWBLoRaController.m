@@ -9,7 +9,9 @@
 #import "MKWBLoRaController.h"
 
 #import "MKWBLoRaPageModel.h"
-#import "MKWBLoRaAppSettingController.h"
+#import "MKLoRaApplicationController.h"
+
+#import "MKWBLoRaAppSettingModel.h"
 #import "MKWBLoRaSettingController.h"
 
 @implementation MKWBLoRaController
@@ -35,7 +37,8 @@
 }
 
 - (void)pushToLoRaApplicationPage {
-    MKWBLoRaAppSettingController *vc = [[MKWBLoRaAppSettingController alloc] init];
+    MKLoRaApplicationController *vc = [[MKLoRaApplicationController alloc] init];
+    vc.protocol = [[MKWBLoRaAppSettingModel alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
