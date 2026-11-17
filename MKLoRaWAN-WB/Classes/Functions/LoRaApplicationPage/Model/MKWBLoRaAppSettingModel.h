@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MKLoRaApplicationPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKWBLoRaAppSettingModel : NSObject
+@interface MKWBLoRaAppSettingModel : NSObject<MKLoRaApplicationPageProtocol>
 
 @property (nonatomic, copy)NSString *timeSyncInterval;
 

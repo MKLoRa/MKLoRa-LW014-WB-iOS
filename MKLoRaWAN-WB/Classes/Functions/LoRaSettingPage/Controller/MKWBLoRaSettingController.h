@@ -2,15 +2,15 @@
 //  MKWBLoRaSettingController.h
 //  MKLoRaWAN-WB_Example
 //
-//  Created by aa on 2024/7/2.
-//  Copyright © 2024 aadyx2007@163.com. All rights reserved.
+//  Created by aa on 2021/5/21.
+//  Copyright © 2021 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import "MKLoRaSettingController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKWBLoRaSettingController : MKBaseViewController
+@interface MKWBLoRaSettingController : MKLoRaSettingController
 
 @end
 
