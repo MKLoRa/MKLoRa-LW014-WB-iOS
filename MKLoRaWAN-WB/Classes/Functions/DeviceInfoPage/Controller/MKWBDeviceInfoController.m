@@ -12,7 +12,8 @@
 
 #import "MKWBUpdateController.h"
 #import "MKWBSelftestController.h"
-#import "MKWBDebuggerController.h"
+#import "MKLoRaDebuggerController.h"
+#import "MKWBDebuggerModel.h"
 
 @interface MKWBDeviceInfoController ()<UITableViewDelegate>
 
@@ -41,8 +42,10 @@
     }
     if (indexPath.section == 6 && indexPath.row == 0) {
         //Debugger Mode
-        MKWBDebuggerController *vc = [[MKWBDebuggerController alloc] init];
-        vc.macAddress = self.protocol.macAddress;
+        MKLoRaDebuggerController *vc = [[MKLoRaDebuggerController alloc] init];
+        MKWBDebuggerModel *debuggerModel = [[MKWBDebuggerModel alloc] init];
+        debuggerModel.macAddress = self.protocol.macAddress;
+        vc.protocol = debuggerModel;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
