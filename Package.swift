@@ -53,7 +53,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/AlarmFunctionPage/View"),
                 .headerSearchPath("Classes/Functions/AuxiliaryPage/Controller"),
                 .headerSearchPath("Classes/Functions/AuxiliaryPage/Model"),
-                .headerSearchPath("Classes/Functions/BleFixPage/Controller"),
                 .headerSearchPath("Classes/Functions/BleFixPage/Model"),
                 .headerSearchPath("Classes/Functions/BleFixPage/Protocol"),
                 .headerSearchPath("Classes/Functions/DeviceInfoPage/Controller"),
