@@ -1,28 +1,14 @@
 //
 //  MKWBDatabaseManager.h
-//  MKLoRaWAN-WB_Example
 //
-//  Created by aa on 2021/6/19.
-//  Copyright © 2021 aadyx2007@163.com. All rights reserved.
+//  同步数据库配置类，具体实现见公共库 MKLoRaSyncDatabaseManager
 //
 
-#import <Foundation/Foundation.h>
+#import "MKLoRaSyncDatabaseManager.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKWBDatabaseManager : NSObject
-
-+ (BOOL)initDataBase;
-
-+ (void)insertDataList:(NSArray <NSDictionary *>*)dataList
-              sucBlock:(void (^)(void))sucBlock
-           failedBlock:(void (^)(NSError *error))failedBlock;
-
-+ (void)readDataListWithSucBlock:(void (^)(NSArray <NSDictionary *>*dataList))sucBlock
-                     failedBlock:(void (^)(NSError *error))failedBlock;
-
-+ (BOOL)clearDataTable;
-
+@interface MKWBDatabaseManager : MKLoRaSyncDatabaseManager
 @end
 
 NS_ASSUME_NONNULL_END
