@@ -12,7 +12,8 @@
 #import "MKLoRaApplicationController.h"
 
 #import "MKWBLoRaAppSettingModel.h"
-#import "MKWBLoRaSettingController.h"
+#import "MKLoRaSettingController.h"
+#import "MKWBLoRaSettingModel.h"
 
 @implementation MKWBLoRaController
 
@@ -32,7 +33,8 @@
 #pragma mark - Subclass Override
 
 - (void)pushToLoRaSettingPage {
-    MKWBLoRaSettingController *vc = [[MKWBLoRaSettingController alloc] init];
+    MKLoRaSettingController *vc = [[MKLoRaSettingController alloc] init];
+    vc.protocol = [[MKWBLoRaSettingModel alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
