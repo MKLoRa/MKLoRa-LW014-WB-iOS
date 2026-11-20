@@ -17,7 +17,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy) NSString *pageTitle;
 
 /// 保存按钮图标名（不带 .png）
-@property (nonatomic, copy) NSString *saveIconName;
 
 /// 1~10
 @property (nonatomic, copy)NSString *timeout;

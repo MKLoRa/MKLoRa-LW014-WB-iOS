@@ -37,7 +37,6 @@
     self = [super init];
     if (self) {
         _pageTitle = @"Bluetooth Fix";
-        _saveIconName = @"wb_slotSaveIcon";
     }
     return self;
 }
