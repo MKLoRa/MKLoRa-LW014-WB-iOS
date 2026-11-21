@@ -745,6 +745,16 @@
     return list;
 }
 
+/// 设置项显隐使用标准 region 值，本产品内部保存的是简化值
+- (NSInteger)canonicalRegion {
+    NSInteger region = self.region;
+    return (region >= 2 ? (region + 3) : region);
+}
+
+- (NSArray <NSString *>*)RegionList {
+    return @[@"AS923",@"AU915",@"EU868",@"KR920",@"IN865",@"US915",@"RU864",@"AS923-1",@"AS923-2",@"AS923-3",@"AS923-4"];
+}
+
 - (NSInteger)exchangeRegion:(NSInteger)region {
     if (region == 0 || region == 1) {
         return region;
