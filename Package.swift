@@ -65,8 +65,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/IndicatorSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/LCGpsFixPage/Controller"),
                 .headerSearchPath("Classes/Functions/LCGpsFixPage/Model"),
-                .headerSearchPath("Classes/Functions/LoRaPage/Controller"),
-                .headerSearchPath("Classes/Functions/LoRaPage/Model"),
                 .headerSearchPath("Classes/Functions/ManDownPage/Controller"),
                 .headerSearchPath("Classes/Functions/ManDownPage/Model"),
                 .headerSearchPath("Classes/Functions/MessageTypePage/Controller"),
@@ -82,6 +80,7 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/SelftestPage/Model"),
                 .headerSearchPath("Classes/Functions/SelftestPage/View"),
                 .headerSearchPath("Classes/Functions/TabBarPage/Controller"),
+                .headerSearchPath("Classes/Functions/TabBarPage/Model"),
             ],
             linkerSettings: [
                 .linkedFramework("UIKit"),
