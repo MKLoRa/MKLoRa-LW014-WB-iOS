@@ -25,12 +25,19 @@
 #import "MKWBGeneralPageModel.h"
 
 #import "MKWBDeviceModeController.h"
-#import "MKWBAuxiliaryController.h"
+#import "MKLoRaAuxiliaryController.h"
 #import "MKLoRaAxisSettingController.h"
 #import "MKLoRaBleSettingsController.h"
 
 #import "MKWBAxisSettingDataModel.h"
 #import "MKWBBleSettingsModel.h"
+
+#import "MKWBConnectModel.h"
+#import "MKLoRaDownlinkController.h"
+#import "MKWBDownlinkModel.h"
+#import "MKWBManDownController.h"
+#import "MKWBAlarmFunctionController.h"
+#import "MKWBAlarmFunctionOptionsController.h"
 
 @interface MKWBGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -107,7 +114,27 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Auxiliary Operation
-        MKWBAuxiliaryController *vc = [[MKWBAuxiliaryController alloc] init];
+        NSArray *rows = @[
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Downlink For Position" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaDownlinkController *vc = [[MKLoRaDownlinkController alloc] init];
+                vc.protocol = [[MKWBDownlinkModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"ManDown Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKWBManDownController *vc = [[MKWBManDownController alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Alarm Function" tapHandler:^(UIViewController *fromViewController) {
+                if ([MKWBConnectModel shared].isV107) {
+                    MKWBAlarmFunctionOptionsController *vc = [[MKWBAlarmFunctionOptionsController alloc] init];
+                    [fromViewController.navigationController pushViewController:vc animated:YES];
+                    return;
+                }
+                MKWBAlarmFunctionController *vc = [[MKWBAlarmFunctionController alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+        ];
+        MKLoRaAuxiliaryController *vc = [[MKLoRaAuxiliaryController alloc] initWithRows:rows];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -287,7 +314,7 @@ MKTextFieldCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"General Settings";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-WB", @"MKWBGeneralController", @"wb_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-WB", @"MKWBGeneralController", @"wb_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);

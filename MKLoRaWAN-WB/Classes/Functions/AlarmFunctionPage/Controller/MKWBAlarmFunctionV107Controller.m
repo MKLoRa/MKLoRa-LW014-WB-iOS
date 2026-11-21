@@ -493,7 +493,7 @@ MKWBAlarmFunctionCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = [NSString stringWithFormat:@"%@ Settings",[self alarmTypeMsg]];
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-WB", @"MKWBAlarmFunctionV107Controller", @"wb_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-WB", @"MKWBAlarmFunctionV107Controller", @"wb_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);

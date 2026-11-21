@@ -12,6 +12,7 @@
 
 #import "MKWBInterface.h"
 #import "MKWBInterface+MKWBConfig.h"
+#import "MKWBMessageTypeController.h"
 
 @interface MKWBLoRaAppSettingModel ()
 
@@ -148,6 +149,11 @@
         _readQueue = dispatch_queue_create("LoRaAppSettingQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+- (void)pushToMessageTypePageFromController:(UIViewController *)controller {
+    MKWBMessageTypeController *vc = [[MKWBMessageTypeController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 @end

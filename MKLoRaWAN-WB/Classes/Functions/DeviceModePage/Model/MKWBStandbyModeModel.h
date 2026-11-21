@@ -13,6 +13,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKWBStandbyModeModel : NSObject<MKLoRaStandbyModePageProtocol>
 
+@property (nonatomic, assign)NSInteger strategy;
+
 @end
 
 NS_ASSUME_NONNULL_END
