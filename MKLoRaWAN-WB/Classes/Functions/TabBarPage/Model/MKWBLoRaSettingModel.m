@@ -73,23 +73,23 @@
             });
             return;
         }
-        if (self.region == 1 || self.region == 5) {
-            //US915、AU915
+        if (self.region == 1 || self.region == 8) {
+            //AU915、US915
             if (![self readCHValue]) {
                 [self operationFailedBlockWithMsg:@"Read CH Error" block:failedBlock];
                 return;
             }
         }
         //Duty-cycle
-        if (self.region == 2 || self.region == 6) {
+        if (self.region == 5 || self.region == 9) {
             //EU868,RU864
             if (![self readDutyStatus]) {
                 [self operationFailedBlockWithMsg:@"Read Duty Cycle Error" block:failedBlock];
                 return;
             }
         }
-        if (self.region == 2 || self.region == 3
-            || self.region == 4 || self.region == 6) {
+        if (self.region == 5 || self.region == 6
+            || self.region == 7 || self.region == 9) {
             //EU868,KR920, IN865, RU864
             if (![self readJoinValue]) {
                 [self operationFailedBlockWithMsg:@"Read Dr For Join Error" block:failedBlock];
@@ -172,14 +172,14 @@
             });
             return;
         }
-        if (self.region == 1 || self.region == 5) {
+        if (self.region == 1 || self.region == 8) {
             //AU915、US915
             if (![self configCHValue]) {
                 [self operationFailedBlockWithMsg:@"Config CH Error" block:failedBlock];
                 return;
             }
         }
-        if (self.region == 2 || self.region == 6) {
+        if (self.region == 5 || self.region == 9) {
             //EU868,RU864
             if (![self configDutyStatus]) {
                 [self operationFailedBlockWithMsg:@"Config Duty Cycle Error" block:failedBlock];
@@ -187,8 +187,8 @@
             }
         }
         
-        if (self.region == 2 || self.region == 3
-            || self.region == 4 || self.region == 6) {
+        if (self.region == 5 || self.region == 6
+            || self.region == 7 || self.region == 9) {
             //EU868,KR920, IN865, RU864
             if (![self configJoinValue]) {
                 [self operationFailedBlockWithMsg:@"Config DR For Join Error" block:failedBlock];
@@ -222,23 +222,23 @@
 #pragma mark - public method
 - (void)configAdvanceSettingDefaultParams {
     self.CHL = 0;
-    if (self.region == 1 || self.region == 5) {
+    if (self.region == 1 || self.region == 8) {
         //AU915、US915
         self.CHL = 8;
         self.CHH = 15;
-    }else if (self.region == 2 || self.region == 3 || self.region == 4) {
+    }else if (self.region == 5 || self.region == 6 || self.region == 7) {
         //EU868、KR920、IN865
         self.CHH = 2;
-    }else if (self.region == 0 || self.region == 6 || self.region == 7
-              || self.region == 8 || self.region == 9 || self.region == 10) {
+    }else if (self.region == 0 || self.region == 9 || self.region == 10
+              || self.region == 11 || self.region == 12 || self.region == 13) {
         //AS923、RU864、AS923-1、AS923-2、AS923-3、AS923-4
         self.CHH = 1;
     }
     self.dutyIsOn = NO;
     
     self.adrIsOn = YES;
-    if (self.region == 0 || self.region == 1 || self.region == 7
-        || self.region == 8 || self.region == 9 || self.region == 10) {
+    if (self.region == 0 || self.region == 1 || self.region == 10
+        || self.region == 11 || self.region == 12 || self.region == 13) {
         //AS923、AU915、AS923-1、AS923-2、AS923-3、AS923-4
         self.join = 2;
         self.DRL = 2;
@@ -250,12 +250,16 @@
     }
 }
 
+- (NSArray <NSString *>*)RegionList {
+    return @[@"AS923",@"AU915",@"CN470",@"CN779",@"EU433",@"EU868",@"KR920",@"IN865",@"US915",@"RU864",@"AS923-1",@"AS923-2",@"AS923-3",@"AS923-4"];
+}
+
 - (NSArray <NSString *>*)CHLValueList {
-    if (self.region == 1 || self.region == 5) {
+    if (self.region == 1 || self.region == 8) {
         //AU915、US915
         return [self loadStringWithMaxValue:63];
     }
-    if (self.region == 2 || self.region == 3 || self.region == 4) {
+    if (self.region == 5 || self.region == 6 || self.region == 7) {
         //EU868、KR920、IN865
         return [self loadStringWithMaxValue:2];
     }
@@ -269,8 +273,8 @@
 }
 
 - (NSArray <NSString *>*)DRValueList; {
-    if (self.region == 0 || self.region == 7
-        || self.region == 8 || self.region == 9 || self.region == 10) {
+    if (self.region == 0 || self.region == 10
+        || self.region == 11 || self.region == 12 || self.region == 13) {
         //AS923、AS923-1、AS923-2、AS923-3、AS923-4
         return @[@"2",@"3",@"4",@"5"];
     }
@@ -278,7 +282,7 @@
         //AU915
         return @[@"2",@"3",@"4",@"5",@"6"];
     }
-    if (self.region == 5) {
+    if (self.region == 8) {
         //US915
         return [self loadStringWithMaxValue:4];
     }
@@ -333,7 +337,7 @@
     [MKWBInterface wb_readLorawanRegionWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         NSInteger region = [returnData[@"result"][@"region"] integerValue];
-        self.region = [self exchangeRegion:region];
+        self.region = region;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -344,7 +348,8 @@
 
 - (BOOL)configRegion {
     __block BOOL success = NO;
-    [MKWBInterface wb_configRegion:self.region sucBlock:^{
+    NSInteger region = [self exchangeRegion:self.region];
+    [MKWBInterface wb_configRegion:region sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -707,20 +712,18 @@
             return NO;
         }
     }
-    if (self.region < 0 || self.region > 10) {
+    if (self.region < 0 || self.region > 13) {
         return NO;
     }
 
     if (self.needAdvanceSetting) {
-        if (self.region == 1 || self.region == 5) {
+        if (self.region == 1 || self.region == 8) {
             if (self.CHL < 0 || self.CHL > 95 || self.CHH < self.CHL || self.CHH > 95) {
                 return NO;
             }
         }
-        if (self.region == 0 || self.region == 2 || self.region == 3 || self.region == 4
-            || self.region == 7
-            || self.region == 8 || self.region == 9 || self.region == 10) {
-            //EU868,KR920, IN865, RU864、AS923-1、AS923-2、AS923-3、AS923-4
+        if (self.region == 5 || self.region == 6 || self.region == 7 || self.region == 9) {
+            //EU868,KR920, IN865, RU864
             if (self.join < 0 || self.join > 5) {
                 return NO;
             }
