@@ -13,17 +13,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKWBTimingModeTimePointModel : NSObject<mk_wb_timingModeReportingTimePointProtocol>
-
-/// 0~23
-@property (nonatomic, assign)NSInteger hour;
-
-/// 0-59
-@property (nonatomic, assign)NSInteger minuteGear;
+@interface MKWBTimingModeTimePointModel : MKLoRaTimingModeTimePointModel<mk_wb_timingModeReportingTimePointProtocol>
 
 @end
 
 @interface MKWBTimingModeModel : NSObject<MKLoRaTimingModePageProtocol>
+
+/// 最大可以添加的时间点个数，默认10
+@property (nonatomic, assign)NSInteger maxPointList;
 
 /*
  0:BLE
@@ -33,17 +30,13 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property (nonatomic, assign)NSInteger strategy;
 
-@property (nonatomic, strong)NSArray <MKWBTimingModeTimePointModel *>*pointList;
+@property (nonatomic, strong)NSArray <MKLoRaTimingModeTimePointModel *>*pointList;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
-- (void)configData:(NSArray <MKWBTimingModeTimePointModel *>*)pointList
+- (void)configData:(NSArray <MKLoRaTimingModeTimePointModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock;
-
-
-
-@property (nonatomic, assign)NSInteger maxPointList;
 
 @end
 

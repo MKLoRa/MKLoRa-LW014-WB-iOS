@@ -31,7 +31,8 @@
 #import "MKWBDeviceSettingModel.h"
 
 #import "MKWBIndicatorSettingsController.h"
-#import "MKWBDeviceInfoController.h"
+#import "MKLoRaDeviceInfoController.h"
+#import "MKWBDeviceInfoModel.h"
 #import "MKWBOnOffSettingsController.h"
 
 @interface MKWBDeviceSettingController ()<UITableViewDelegate,
@@ -130,7 +131,11 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 7 && indexPath.row == 0) {
         //Device Info
-        MKWBDeviceInfoController *vc = [[MKWBDeviceInfoController alloc] init];
+        MKLoRaDeviceInfoController *vc = [[MKLoRaDeviceInfoController alloc] init];
+        MKWBDeviceInfoModel *model = [[MKWBDeviceInfoModel alloc] init];
+        model.deviceInfoController = vc;
+        vc.protocol = model;
+        vc.hideBatteryConsumption = YES;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

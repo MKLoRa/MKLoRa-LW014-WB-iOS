@@ -12,6 +12,13 @@
 
 #import "MKWBInterface.h"
 
+#import "MKLoRaUpdateController.h"
+#import "MKLoRaDebuggerController.h"
+
+#import "MKWBUpdateModel.h"
+#import "MKWBDebuggerModel.h"
+#import "MKWBSelftestController.h"
+
 @interface MKWBDeviceInfoModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -56,6 +63,28 @@
             sucBlock();
         });
     });
+}
+
+#pragma mark - MKLoRaDeviceInfoPageProtocol
+
+- (BOOL)deviceInfoPageShouldHandleFirmwareTap {
+    MKLoRaUpdateController *vc = [[MKLoRaUpdateController alloc] init];
+    vc.protocol = [[MKWBUpdateModel alloc] init];
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+    return YES;
+}
+
+- (void)deviceInfoPageDidSelectDebuggerWithMacAddress:(NSString *)macAddress {
+    MKLoRaDebuggerController *vc = [[MKLoRaDebuggerController alloc] init];
+    MKWBDebuggerModel *debuggerModel = [[MKWBDebuggerModel alloc] init];
+    debuggerModel.macAddress = macAddress;
+    vc.protocol = debuggerModel;
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)deviceInfoPageDidTripleTap {
+    MKWBSelftestController *vc = [[MKWBSelftestController alloc] init];
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
 }
 
 #pragma mark - interface

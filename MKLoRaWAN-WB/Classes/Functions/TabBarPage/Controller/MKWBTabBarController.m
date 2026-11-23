@@ -38,6 +38,8 @@
 
 @implementation MKWBTabBarController
 
+@dynamic delegate;
+
 - (void)dealloc {
     NSLog(@"MKWBTabBarController销毁");
     [[NSNotificationCenter defaultCenter] removeObserver:self];

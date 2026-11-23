@@ -44,6 +44,10 @@
     });
 }
 
+- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError * _Nonnull error))failedBlock {
+    [self configData:self.pointList sucBlock:sucBlock failedBlock:failedBlock];
+}
+
 - (void)configData:(NSArray <MKLoRaTimeSegmentedTimePeriodModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock {
@@ -126,9 +130,9 @@
     return success;
 }
 
-- (BOOL)configReportingTimePoint:(NSArray <MKWBTimeSegmentedTimePeriodModel *>*)pointList {
+- (BOOL)configReportingTimePoint:(NSArray <MKLoRaTimeSegmentedTimePeriodModel *>*)pointList {
     __block BOOL success = NO;
-    [MKWBInterface wb_configTimeSegmentedModeTimePeriodSetting:pointList sucBlock:^{
+    [MKWBInterface wb_configTimeSegmentedModeTimePeriodSetting:(NSArray <mk_wb_timeSegmentedModeTimePeriodSettingProtocol>*)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
