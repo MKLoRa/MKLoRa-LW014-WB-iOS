@@ -75,7 +75,13 @@
     });
 }
 
-#pragma mark - interfae
+#pragma mark - MKLoRaLCGpsFixPageProtocol
+
+- (NSString *)durationRangeText {
+    return ([MKWBConnectModel shared].isV107 ? @"0 ~ 600" : @"30 ~ 600");
+}
+
+#pragma mark - interface
 - (BOOL)readPositioningTimeout {
     __block BOOL success = NO;
     [MKWBInterface wb_readGPSFixPositioningTimeoutWithSucBlock:^(id  _Nonnull returnData) {

@@ -16,7 +16,7 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBaseBleModule.git", from: "1.1.6"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.19"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.58"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.59"),
     ],
     targets: [
         .target(
@@ -57,8 +57,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/GeneralPage/Model"),
                 .headerSearchPath("Classes/Functions/IndicatorSettingsPage/Controller"),
                 .headerSearchPath("Classes/Functions/IndicatorSettingsPage/Model"),
-                .headerSearchPath("Classes/Functions/LCGpsFixPage/Controller"),
-                .headerSearchPath("Classes/Functions/LCGpsFixPage/Model"),
                 .headerSearchPath("Classes/Functions/ManDownPage/Controller"),
                 .headerSearchPath("Classes/Functions/ManDownPage/Model"),
                 .headerSearchPath("Classes/Functions/MessageTypePage/Controller"),
