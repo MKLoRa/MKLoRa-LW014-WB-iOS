@@ -59,21 +59,8 @@
     return @[@"Time Priority", @"RSSI Priority"];
 }
 
-/// WB 没有 PHY 接口，但 Protocol 要求实现；返回一个占位数组
-- (NSArray<NSString *> *)phyDataList {
-    return @[@"1M PHY (BLE 4.x)",
-             @"1M PHY (BLE 5)",
-             @"1M PHY (BLE 4.x + BLE 5)",
-             @"Coded PHY(BLE 5)"];
-}
-
 - (void)priorityChanged:(NSInteger)dataListIndex {
     self.priority = dataListIndex;
-}
-
-/// WB 没有 PHY 接口，空实现
-- (void)phyChanged:(NSInteger)dataListIndex {
-    self.phy = dataListIndex;
 }
 
 #pragma mark - section2 slider callback

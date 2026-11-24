@@ -452,7 +452,7 @@ NS_ASSUME_NONNULL_BEGIN
  }]
  
  hour:0~23,
- minuteGear: 0-59
+ minuteGear: 0~3（0:00 1:15 2:30 3:45）
  */
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback

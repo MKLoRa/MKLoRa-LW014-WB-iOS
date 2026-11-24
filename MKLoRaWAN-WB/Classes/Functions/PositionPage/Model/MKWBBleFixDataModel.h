@@ -27,9 +27,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// @"0":Time Priority, @"1":Rssi Priority.
 @property (nonatomic, assign)NSInteger priority;
 
-/// WB 没有 PHY 接口，保留属性以满足 Protocol，值固定为 0
-@property (nonatomic, assign)NSInteger phy;
-
 /// -127~0
 @property (nonatomic, assign)NSInteger rssi;
 
