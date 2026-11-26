@@ -77,6 +77,10 @@
 
 #pragma mark - MKLoRaLCGpsFixPageProtocol
 
+- (NSString *)pdopRangeText {
+    return ([MKWBConnectModel shared].isV107 ? @"5 ~ 100" : @"25 ~ 100");
+}
+
 - (NSString *)durationRangeText {
     return ([MKWBConnectModel shared].isV107 ? @"0 ~ 600" : @"30 ~ 600");
 }
